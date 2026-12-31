@@ -1634,13 +1634,19 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
                           unit={activeScene.data?.unit || ''}
                           accentColor={style.accent_color}
                           data={
-                            activeScene.data?.chartData
-                              ? activeScene.data.chartData.map((v, i) => ({
+                            activeScene.data?.chartData && activeScene.data.chartData.length > 0
+                              ? activeScene.data.chartData.map((v: any, i: number) => ({
                                   label: activeScene.data.chartLabels?.[i] || `Item ${i + 1}`,
-                                  value: v,
+                                  value: Number(v) || 50 * (i + 1),
                                   color: style.accent_color,
                                 }))
-                              : undefined
+                              : sceneItems.length > 0
+                                ? sceneItems.map((item, i) => ({
+                                    label: String(item),
+                                    value: (i + 1) * 35,
+                                    color: style.accent_color,
+                                  }))
+                                : undefined
                           }
                           highlightIndex={0}
                           localFrame={localFrame}
@@ -1650,11 +1656,11 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
                       ) : LIVE_ASSET_TYPES.includes(activeScene.effect) || activeScene.data?.liveAsset ? (
                         <LiveAssetRenderer
                           type={LIVE_ASSET_TYPES.includes(activeScene.effect) ? activeScene.effect : activeScene.data?.liveAsset?.type || 'metric_rocket'}
-                          title={activeScene.data?.liveAsset?.title || resolvedTitle}
+                          title={activeScene.data?.liveAsset?.title || resolvedTitle || activeScene.microLabel}
                           subtitle={activeScene.data?.liveAsset?.subtitle || activeScene.microLabel}
                           icon={activeScene.data?.liveAsset?.icon || activeScene.data?.icon}
                           accentColor={activeScene.data?.liveAsset?.accentColor || style.accent_color}
-                          items={sceneItems}
+                          items={sceneItems.length > 0 ? sceneItems : [resolvedTitle || activeScene.text || 'Live Metric']}
                           localFrame={localFrame}
                           fps={fps}
                           style={style}

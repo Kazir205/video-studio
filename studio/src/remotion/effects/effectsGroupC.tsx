@@ -312,10 +312,8 @@ export const LiquidGlassEffect: React.FC<EffectComponentProps> = ({
           padding: compact ? '22px 24px' : '50px 52px',
           borderRadius: style.corner_radius,
           background: style.bg_color && parseInt(style.bg_color.slice(1, 3), 16) > 150
-            ? 'rgba(255, 255, 255, 0.72)'
-            : 'rgba(20, 26, 33, 0.64)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
+            ? 'rgba(255, 255, 255, 0.96)'
+            : 'rgba(20, 26, 33, 0.95)',
           border: '1.5px solid rgba(255,255,255,0.20)',
           boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35), 0 32px 90px rgba(0,0,0,0.65)',
           transform: `scale(${0.86 + 0.14 * enter})`,

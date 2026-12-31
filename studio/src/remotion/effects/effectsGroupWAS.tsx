@@ -1150,7 +1150,7 @@ export const WasGlassReceiptEffect: React.FC<EffectComponentProps> = ({
   return (
     <div style={{ position: 'relative', width: compact ? 670 : 880, borderRadius: 30, overflow: 'hidden', opacity: enter, transform: `scale(${0.92 + 0.08 * enter})` }}>
       {validMedia ? (
-        <Img src={validMedia} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.45) blur(3px)' }} />
+        <Img src={validMedia} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.45)' }} />
       ) : (
         <div
           style={{
@@ -1167,9 +1167,7 @@ export const WasGlassReceiptEffect: React.FC<EffectComponentProps> = ({
           margin: compact ? 14 : 20,
           padding: compact ? 22 : 30,
           borderRadius: 24,
-          background: 'rgba(15, 23, 42, 0.72)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
+          background: 'rgba(15, 23, 42, 0.98)',
           border: '1.5px solid rgba(255,255,255,0.22)',
           color: '#F8FAFC',
         }}

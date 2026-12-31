@@ -203,17 +203,17 @@ async function main() {
     const outH = Math.round(composition.height * scale);
     const workers = Math.min(6, Math.max(4, Math.floor((os.cpus().length || 6) * 0.75)));
 
-    console.log(`PROGRESS:34:Rendering ${composition.durationInFrames} frames at ${composition.fps}fps (${outW}x${outH}, ${workers} workers)...`);
+    console.log(`PROGRESS:34:Rendering ${composition.durationInFrames} frames at ${composition.fps}fps (${outW}x${outH}, concurrency ${job.concurrency || '50%'}) ...`);
     let lastLogged = -1;
     await renderMedia({
       composition,
       serveUrl,
       codec: 'h264',
-      crf: Number(job.crf || 19),
-      imageFormat: 'jpeg',
-      jpegQuality: Number(job.jpegQuality || 84),
+      videoBitrate: job.videoBitrate || '8M',
+      imageFormat: job.imageFormat || 'jpeg',
+      jpegQuality: Number(job.jpegQuality || 80),
       pixelFormat: 'yuv420p',
-      x264Preset: job.x264Preset || 'ultrafast',
+      x264Preset: job.x264Preset || 'veryfast',
       scale,
       isProduction: true,
       outputLocation: job.videoOutPath,
@@ -222,9 +222,10 @@ async function main() {
       muted: true,
       browserExecutable: job.browserExecutable || undefined,
       chromiumOptions: {
-        gl: 'angle',
+        gl: job.gl || 'angle',
       },
-      concurrency: workers,
+      hardwareAcceleration: job.hardwareAcceleration || 'if-possible',
+      concurrency: job.concurrency || '50%',
       timeoutInMilliseconds: 60000,
       onProgress: ({ progress, renderedFrames, encodedFrames }) => {
         const pct = Math.min(93, Math.round(34 + progress * 59));

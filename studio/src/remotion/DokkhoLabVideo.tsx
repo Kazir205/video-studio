@@ -654,6 +654,51 @@ const FALLBACK_STYLE: StylePreset = {
   corner_radius: 26,
 };
 
+function resolveTriggerWordDelaySec(
+  triggerWord: string | undefined,
+  words: Array<{ start: number; text: string }> | undefined,
+  defaultDelaySec: number,
+  sceneStartSec: number = 0
+): number {
+  if (!triggerWord || !words || words.length === 0) {
+    return defaultDelaySec;
+  }
+  const cleanTarget = triggerWord.replace(/[^\w\u0980-\u09FF]/g, '').toLowerCase();
+  if (!cleanTarget) return defaultDelaySec;
+
+  const found = words.find((w) => {
+    const cleanWord = (w.text || '').replace(/[^\w\u0980-\u09FF]/g, '').toLowerCase();
+    return cleanWord === cleanTarget || cleanWord.includes(cleanTarget) || cleanTarget.includes(cleanWord);
+  });
+
+  if (found) {
+    return Math.max(0, found.start - sceneStartSec);
+  }
+  return defaultDelaySec;
+}
+
+function resolveTriggerWordStartSec(
+  triggerWord: string | undefined,
+  words: Array<{ start: number; text: string }> | undefined,
+  defaultStartSec: number
+): number {
+  if (!triggerWord || !words || words.length === 0) {
+    return defaultStartSec;
+  }
+  const cleanTarget = triggerWord.replace(/[^\w\u0980-\u09FF]/g, '').toLowerCase();
+  if (!cleanTarget) return defaultStartSec;
+
+  const found = words.find((w) => {
+    const cleanWord = (w.text || '').replace(/[^\w\u0980-\u09FF]/g, '').toLowerCase();
+    return cleanWord === cleanTarget || cleanWord.includes(cleanTarget) || cleanTarget.includes(cleanWord);
+  });
+
+  if (found) {
+    return found.start;
+  }
+  return defaultStartSec;
+}
+
 export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
@@ -708,9 +753,9 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
   const chunks: CaptionChunk[] = project.audio_data?.caption_chunks || [];
   const activeChunk = chunks.find((c) => timeSec >= c.start - 0.04 && timeSec <= c.end + 0.06);
 
-  const microLabel = isTalkingHead
-    ? (project.brandTag || '').trim().toUpperCase()
-    : (activeScene?.microLabel || '').trim().toUpperCase();
+  const rawMicro = isTalkingHead ? project.brandTag : activeScene?.microLabel;
+  const microLabel = rawMicro != null && String(rawMicro).trim() !== '' ? String(rawMicro).trim().toUpperCase() : '';
+
   const sceneItems = activeScene
     ? Array.isArray(activeScene.data?.items)
       ? activeScene.data.items.filter(Boolean)
@@ -745,9 +790,15 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
       )
     : '';
 
-  const counterLabel = isTalkingHead
+  const rawCounter = isTalkingHead
     ? `${String(Math.floor(timeSec / 60)).padStart(2, '0')}:${String(Math.floor(timeSec % 60)).padStart(2, '0')}`
-    : activeScene?.counterLabel || `${String(safeIdx + 1).padStart(2, '0')} / ${String(Math.max(1, scenes.length)).padStart(2, '0')}`;
+    : activeScene?.counterLabel;
+  const counterLabel = rawCounter != null && String(rawCounter).trim() !== '' ? String(rawCounter).trim() : '';
+
+  const hasMicro = Boolean(microLabel);
+  const hasVoice = Boolean(project.voice_attribution && project.voice_attribution.trim());
+  const hasCounter = Boolean(counterLabel);
+  const hasHeader = hasMicro || hasVoice || hasCounter;
 
   const hudBg = style.light ? 'rgba(255, 255, 255, 0.88)' : 'rgba(20, 26, 33, 0.82)';
   const hudBorder = style.light ? 'rgba(15, 23, 42, 0.12)' : 'rgba(255, 255, 255, 0.12)';
@@ -1319,93 +1370,97 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
       )}
 
       {/* Layer 2: Top Micro-Label & Counter HUD */}
-      <div
-        style={{
-          position: 'absolute',
-          top: topMargin,
-          left: sideMargin,
-          right: sideMargin,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: microLabel ? 'space-between' : 'flex-end',
-          zIndex: 30,
-          pointerEvents: 'none',
-        }}
-      >
-        {microLabel ? (
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 10,
-              padding: isLandscape ? '8px 18px' : '10px 20px',
-              borderRadius: 999,
-              background: hudBg,
-              border: `1px solid ${hudBorder}`,
-            }}
-          >
-            {activeScene?.data?.icon ? (
-              <SceneIcon name={activeScene.data.icon} size={isLandscape ? 18 : 21} color={style.accent_color} />
-            ) : (
-              <span
-                style={{
-                  width: 9,
-                  height: 9,
-                  borderRadius: 99,
-                  background: style.accent_color,
-                  boxShadow: `0 0 12px ${style.accent_color}`,
-                }}
-              />
-            )}
-            <span
-              style={{
-                fontFamily: getMonoFont(style),
-                fontSize: isLandscape ? 16 : 19,
-                fontWeight: 700,
-                letterSpacing: '0.20em',
-                color: style.text_color,
-                textTransform: 'uppercase',
-              }}
-            >
-              {microLabel}
-            </span>
-          </div>
-        ) : null}
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          {project.voice_attribution && (
+      {hasHeader && (
+        <div
+          style={{
+            position: 'absolute',
+            top: topMargin,
+            left: sideMargin,
+            right: sideMargin,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: hasMicro ? (hasCounter || hasVoice ? 'space-between' : 'flex-start') : 'flex-end',
+            zIndex: 30,
+            pointerEvents: 'none',
+          }}
+        >
+          {hasMicro ? (
             <div
               style={{
-                padding: isLandscape ? '7px 14px' : '8px 15px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: isLandscape ? '8px 18px' : '10px 20px',
                 borderRadius: 999,
                 background: hudBg,
-                border: `1px solid ${style.accent_color}88`,
-                fontFamily: getMonoFont(style),
-                fontSize: isLandscape ? 12 : 14,
-                fontWeight: 700,
-                color: style.text_color,
+                border: `1px solid ${hudBorder}`,
               }}
             >
-              {project.voice_attribution}
+              {activeScene?.data?.icon ? (
+                <SceneIcon name={activeScene.data.icon} size={isLandscape ? 18 : 21} color={style.accent_color} />
+              ) : (
+                <span
+                  style={{
+                    width: 9,
+                    height: 9,
+                    borderRadius: 99,
+                    background: style.accent_color,
+                    boxShadow: `0 0 12px ${style.accent_color}`,
+                  }}
+                />
+              )}
+              <span
+                style={{
+                  fontFamily: getMonoFont(style),
+                  fontSize: isLandscape ? 16 : 19,
+                  fontWeight: 700,
+                  letterSpacing: '0.20em',
+                  color: style.text_color,
+                  textTransform: 'uppercase',
+                }}
+              >
+                {microLabel}
+              </span>
             </div>
-          )}
-          <div
-            style={{
-              padding: isLandscape ? '8px 18px' : '10px 20px',
-              borderRadius: 999,
-              background: hudBg,
-              border: `1px solid ${hudBorder}`,
-              fontFamily: getMonoFont(style),
-              fontSize: isLandscape ? 16 : 19,
-              fontWeight: 700,
-              letterSpacing: '0.16em',
-              color: style.accent_color,
-            }}
-          >
-            {counterLabel}
+          ) : <div />}
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            {hasVoice && (
+              <div
+                style={{
+                  padding: isLandscape ? '7px 14px' : '8px 15px',
+                  borderRadius: 999,
+                  background: hudBg,
+                  border: `1px solid ${style.accent_color}88`,
+                  fontFamily: getMonoFont(style),
+                  fontSize: isLandscape ? 12 : 14,
+                  fontWeight: 700,
+                  color: style.text_color,
+                }}
+              >
+                {project.voice_attribution}
+              </div>
+            )}
+            {hasCounter && (
+              <div
+                style={{
+                  padding: isLandscape ? '8px 18px' : '10px 20px',
+                  borderRadius: 999,
+                  background: hudBg,
+                  border: `1px solid ${hudBorder}`,
+                  fontFamily: getMonoFont(style),
+                  fontSize: isLandscape ? 16 : 19,
+                  fontWeight: 700,
+                  letterSpacing: '0.16em',
+                  color: style.accent_color,
+                }}
+              >
+                {counterLabel}
+              </div>
+            )}
           </div>
         </div>
-      </div>
+      )}
 
       {/* Layer 3A: Mode A Central UI Effect Stage with Dynamic Transitions & Camera Rigs */}
       {!isTalkingHead && activeScene && (
@@ -1545,7 +1600,9 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
       {!isTalkingHead &&
         activeScene &&
         ((activeScene.popups || []) as ScenePopup[]).map((pu, idx) => {
-          const delaySec = Math.max(0, Number(pu.delaySec ?? 0.3 + idx * 0.65));
+          const baseDelay = Math.max(0, Number(pu.delaySec ?? 0.3 + idx * 0.65));
+          const triggerDelay = resolveTriggerWordDelaySec(pu.triggerWord, project.audio_data?.words, baseDelay, activeScene.start || 0);
+          const delaySec = Math.max(0, triggerDelay);
           const spanSec = Number(pu.durationSec ?? 99);
           const sceneLocalSec = localFrame / Math.max(1, fps);
           if (sceneLocalSec < delaySec || sceneLocalSec > delaySec + spanSec) return null;

@@ -351,8 +351,7 @@ textarea {
   max-width: 410px;
   padding: 12px 14px;
   border-radius: 13px;
-  background: rgba(15, 20, 27, 0.97);
-  backdrop-filter: blur(12px);
+  background: rgba(15, 20, 27, 0.99);
   border: 1px solid rgba(255, 107, 26, 0.52);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
   display: flex;

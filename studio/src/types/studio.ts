@@ -270,6 +270,7 @@ export interface ScenePopup {
   styleKind?: 'stat_chip' | 'proof_badge' | 'warning_tag' | 'source_pin' | 'cursor_hint' | 'insight_bubble';
   delaySec?: number;
   durationSec?: number;
+  triggerWord?: string;
 }
 
 export interface SceneDataProps {
@@ -292,6 +293,7 @@ export interface SceneDataProps {
   sfxCue?: string;
   scoreLabel?: string;
   hpPercent?: number;
+  brandTag?: string;
 }
 
 export interface StudioScene {
@@ -351,6 +353,7 @@ export interface OverlayBlock {
   keyword?: string;
   showPresenterPip?: boolean;
   accentColor?: string;
+  triggerWord?: string;
 }
 
 export interface CameraMove {

@@ -107,6 +107,7 @@ import {
 } from './effectsGroupSysDesign';
 import {
   type EffectComponentProps,
+  SceneIcon,
   accentGradient,
   cardSurface,
   getBodyFont,
@@ -337,6 +338,8 @@ export const PhoneMockupEffect: React.FC<EffectComponentProps> = ({
   number = '',
   items = [],
   microLabel,
+  brandTag,
+  icon,
   mediaSrc,
   style,
   localFrame,
@@ -345,6 +348,10 @@ export const PhoneMockupEffect: React.FC<EffectComponentProps> = ({
 }) => {
   const heading = resolveHeading(title, microLabel, items);
   const iArr = toList(items);
+  const displayBrand = brandTag || microLabel || subtitle || '';
+  const displayTitle = title || heading || '';
+  const displayIcon = icon || 'smartphone';
+
   const enter = popSpring(localFrame, fps, 0, 13, 155);
   const floatY = Math.sin(localFrame * 0.08) * (compact ? 6 : 14);
   const tiltY = Math.sin(localFrame * 0.05) * 6;
@@ -422,16 +429,16 @@ export const PhoneMockupEffect: React.FC<EffectComponentProps> = ({
                   boxShadow: glowShadow(style, 0.8),
                 }}
               >
-                DL
+                <SceneIcon name={displayIcon} size={compact ? 22 : 44} color="#0B0F14" />
               </div>
-              {subtitle ? (
-                <div style={{ fontFamily: getMonoFont(style), fontSize: compact ? 9 : 16, letterSpacing: '0.18em', color: style.accent_secondary }}>
-                  {subtitle}
+              {displayBrand ? (
+                <div style={{ fontFamily: getMonoFont(style), fontSize: compact ? 9 : 16, letterSpacing: '0.18em', color: style.accent_secondary, textTransform: 'uppercase' }}>
+                  {displayBrand}
                 </div>
               ) : null}
-              {heading ? (
-                <div style={{ fontFamily: getDisplayFont(style, heading), fontSize: compact ? 18 : 42, fontWeight: 800, color: '#F7F5F0', lineHeight: 1.08 }}>
-                  {heading}
+              {displayTitle ? (
+                <div style={{ fontFamily: getDisplayFont(style, displayTitle), fontSize: compact ? 18 : 42, fontWeight: 800, color: '#F7F5F0', lineHeight: 1.08 }}>
+                  {displayTitle}
                 </div>
               ) : null}
               {iArr[0] && (

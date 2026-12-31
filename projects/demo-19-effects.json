@@ -1,0 +1,216 @@
+{
+  "auto_sync_scenes": true,
+  "brandTag": "AI PULSE DAILY",
+  "duration": 54,
+  "format": "9:16",
+  "fps": 60,
+  "id": "template_ai_news_bangla",
+  "language": "bangla",
+  "mode": "script",
+  "music_enabled": true,
+  "output_name": "ai-news-bangla.mp4",
+  "overlays": [],
+  "scenes": [
+    {
+      "counterLabel": "01 / 07",
+      "data": {
+        "number": "90%",
+        "textLines": [
+          "৯০% ভিডিও প্রথম ৩ সেকেন্ডেই দর্শক হারায়!"
+        ],
+        "title": "WHY VIDEOS FAIL",
+        "unit": "DROP IN 3 SEC"
+      },
+      "effect": "snap_zoom",
+      "end": 3,
+      "id": "scene_1",
+      "microLabel": "HOOK · 0-3S",
+      "sentences": [
+        "৯০% ভিডিও প্রথম ৩ সেকেন্ডেই দর্শক হারায়!"
+      ],
+      "start": 0,
+      "text": "৯০% ভিডিও প্রথম ৩ সেকেন্ডেই দর্শক হারায়!"
+    },
+    {
+      "counterLabel": "02 / 07",
+      "data": {
+        "items": [
+          "Q1 Base",
+          "Q2 Sync",
+          "Q3 60fps",
+          "Peak"
+        ],
+        "number": "+340%",
+        "textLines": [
+          "Static Slides vs Code Motion",
+          "Smooth 60fps retention curve"
+        ],
+        "title": "RETENTION SURGE",
+        "unit": "WATCH TIME LIFT"
+      },
+      "effect": "growth_curve",
+      "end": 11.5,
+      "id": "scene_2",
+      "microLabel": "FACT 01 / 03",
+      "sentences": [
+        "তথ্য এক: ২০২৬ সালে কোড-ভিত্তিক মোশন গ্রাফিক্সে দর্শক ধরে রাখার হার বেড়েছে ৩৪০%।",
+        "কারণ মানুষের চোখ স্থির ছবির চেয়ে জীবন্ত ডেটা বেশি পছন্দ করে।"
+      ],
+      "start": 3,
+      "text": "তথ্য এক: ২০২৬ সালে কোড-ভিত্তিক মোশন গ্রাফিক্সে দর্শক ধরে রাখার হার বেড়েছে ৩৪০%। কারণ মানুষের চোখ স্থির ছবির চেয়ে জীবন্ত ডেটা বেশি পছন্দ করে।"
+    },
+    {
+      "counterLabel": "03 / 07",
+      "data": {
+        "items": [
+          "One centered high-contrast UI object",
+          "Giant focal metric & clean spacing",
+          "Zero-drift voice word-boundary sync",
+          "No black bars on native 9:16"
+        ],
+        "textLines": [
+          "3 non-negotiable engineering rules"
+        ],
+        "title": "CORE DESIGN RULES"
+      },
+      "effect": "checklist_pop",
+      "end": 21,
+      "id": "scene_3",
+      "microLabel": "FACT 02 / 03",
+      "sentences": [
+        "তথ্য দুই: প্রতিটি দৃশ্যে তিনটি নিয়ম মানতে হয়—একটি কেন্দ্রীয় কার্ড, বড় সংখ্যা, এবং ভয়েসের সাথে শব্দের নিখুঁত সিঙ্ক।"
+      ],
+      "start": 11.5,
+      "text": "তথ্য দুই: প্রতিটি দৃশ্যে তিনটি নিয়ম মানতে হয়—একটি কেন্দ্রীয় কার্ড, বড় সংখ্যা, এবং ভয়েসের সাথে শব্দের নিখুঁত সিঙ্ক।"
+    },
+    {
+      "counterLabel": "04 / 07",
+      "data": {
+        "items": [
+          "Remotion React",
+          "FFmpeg Ducking",
+          "Hind Siliguri Font"
+        ],
+        "number": "$0.00",
+        "textLines": [
+          "renderVideo({ engine: 'Remotion', fps: 60 })",
+          "voiceSync({ provider: 'edge-tts', lang: 'bn-BD' })",
+          "exportMP4({ width: 1080, height: 1920 })"
+        ],
+        "title": "ZERO-COST STACK",
+        "unit": "PER RENDER"
+      },
+      "effect": "studio_reveal",
+      "end": 31,
+      "id": "scene_4",
+      "microLabel": "FACT 03 / 03",
+      "sentences": [
+        "তথ্য তিন: কোনো পেইড এপিআই বা চরিত্র ছাড়াই শুধু React, FFmpeg এবং ফ্রি ভয়েস দিয়েই স্টুডিও মানের ভিডিও বানানো সম্ভব।"
+      ],
+      "start": 21,
+      "text": "তথ্য তিন: কোনো পেইড এপিআই বা চরিত্র ছাড়াই শুধু React, FFmpeg এবং ফ্রি ভয়েস দিয়েই স্টুডিও মানের ভিডিও বানানো সম্ভব।"
+    },
+    {
+      "counterLabel": "05 / 07",
+      "data": {
+        "items": [
+          "Fast 1-2s motion beats",
+          "Zero static 3s stalls"
+        ],
+        "number": "60 FPS",
+        "textLines": [
+          "CLEAN",
+          "VISUAL",
+          "RHYTHM"
+        ],
+        "title": "CLARITY BEATS CLUTTER"
+      },
+      "effect": "headline_stack",
+      "end": 39.5,
+      "id": "scene_5",
+      "microLabel": "CORE LESSON",
+      "sentences": [
+        "মূল শিক্ষা খুব সহজ: জটিল এনিমেশন নয়, পরিষ্কার ভিজ্যুয়াল ও দ্রুত গতিই দর্শককে শেষ পর্যন্ত ধরে রাখে।"
+      ],
+      "start": 31,
+      "text": "মূল শিক্ষা খুব সহজ: জটিল এনিমেশন নয়, পরিষ্কার ভিজ্যুয়াল ও দ্রুত গতিই দর্শককে শেষ পর্যন্ত ধরে রাখে।"
+    },
+    {
+      "counterLabel": "06 / 07",
+      "data": {
+        "items": [
+          "Bangla Whisper Sync",
+          "Person Cutout Mode"
+        ],
+        "textLines": [
+          "Can I auto-edit my Bangla talking videos cleanly?",
+          "Transcribing voice with Whisper...",
+          "Auto overlays ready!"
+        ],
+        "title": "COMMENT PROMPT"
+      },
+      "effect": "chat_takeover",
+      "end": 47,
+      "id": "scene_6",
+      "microLabel": "COMMUNITY QUESTION",
+      "sentences": [
+        "এখন তোমাদের প্রশ্ন: পরের এপিসোডে কি তোমরা এই কোড স্টুডিও দিয়ে নিজেদের টকিং-হেড ভিডিও অটো-এডিট করতে চাও?"
+      ],
+      "start": 39.5,
+      "text": "এখন তোমাদের প্রশ্ন: পরের এপিসোডে কি তোমরা এই কোড স্টুডিও দিয়ে নিজেদের টকিং-হেড ভিডিও অটো-এডিট করতে চাও?"
+    },
+    {
+      "counterLabel": "07 / 07",
+      "data": {
+        "items": [
+          "19 Built-in Motion Effects",
+          "Save & Share"
+        ],
+        "number": "FOLLOW",
+        "subtitle": "DOKKHOLAB CODE STUDIO",
+        "textLines": [
+          "নিয়মিত কোড মোশন টিউটোরিয়াল ও টেমপ্লেট"
+        ],
+        "title": "AI PULSE বাংলা"
+      },
+      "effect": "phone_mockup",
+      "end": 54,
+      "id": "scene_7",
+      "microLabel": "CTA · FOLLOW",
+      "sentences": [
+        "নিয়মিত ফ্রি কোড মোশন টেমপ্লেট ও এআই নিউজ পেতে এখনই AI Pulse বাংলা ফলো করো!"
+      ],
+      "start": 47,
+      "text": "নিয়মিত ফ্রি কোড মোশন টেমপ্লেট ও এআই নিউজ পেতে এখনই AI Pulse বাংলা ফলো করো!"
+    }
+  ],
+  "script": "৯০% ভিডিও প্রথম ৩ সেকেন্ডেই দর্শক হারায়! তথ্য এক: ২০২৬ সালে কোড-ভিত্তিক মোশন গ্রাফিক্সে দর্শক ধরে রাখার হার বেড়েছে ৩৪০%। কারণ মানুষের চোখ স্থির ছবির চেয়ে জীবন্ত ডেটা বেশি পছন্দ করে। তথ্য দুই: প্রতিটি দৃশ্যে তিনটি নিয়ম মানতে হয়—একটি কেন্দ্রীয় কার্ড, বড় সংখ্যা, এবং ভয়েসের সাথে শব্দের নিখুঁত সিঙ্ক। তথ্য তিন: কোনো পেইড এপিআই বা চরিত্র ছাড়াই শুধু React, FFmpeg এবং ফ্রি ভয়েস দিয়েই স্টুডিও মানের ভিডিও বানানো সম্ভব। মূল শিক্ষা খুব সহজ: জটিল এনিমেশন নয়, পরিষ্কার ভিজ্যুয়াল ও দ্রুত গতিই দর্শককে শেষ পর্যন্ত ধরে রাখে। এখন তোমাদের প্রশ্ন: পরের এপিসোডে কি তোমরা এই কোড স্টুডিও দিয়ে নিজেদের টকিং-হেড ভিডিও অটো-এডিট করতে চাও? নিয়মিত ফ্রি কোড মোশন টেমপ্লেট ও এআই নিউজ পেতে এখনই AI Pulse বাংলা ফলো করো!",
+  "sfx_enabled": true,
+  "style": {
+    "accent_color": "#FF6B1A",
+    "accent_secondary": "#FF8A3D",
+    "bangla_font": "HindSiliguriLocal",
+    "bg_color": "#0B0F14",
+    "body_font": "InterLocal",
+    "caption_bottom_px": 225,
+    "caption_size": 52,
+    "caption_style": "word_pill",
+    "card_bg": "#141A21",
+    "card_border": "rgba(255,255,255,0.10)",
+    "corner_radius": 28,
+    "display_font": "PlusJakartaSansLocal",
+    "dot_grid_opacity": 0.24,
+    "glow_intensity": 0.55,
+    "id": "dokkholab_orange",
+    "label": "DokkhoLab Dark Orange (Reference)",
+    "mono_font": "JetBrainsMonoLocal",
+    "muted_color": "#8E98A8",
+    "show_dot_grid": true,
+    "text_color": "#F7F5F0"
+  },
+  "talkingHead": null,
+  "title": "AI News 60s Template (Bangla)",
+  "voice": "bn-BD-NabanitaNeural",
+  "voice_mastering": true,
+  "voice_speed": 1
+}

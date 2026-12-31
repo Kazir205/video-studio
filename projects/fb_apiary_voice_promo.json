@@ -1,0 +1,437 @@
+{
+  "auto_sync_scenes": false,
+  "brandTag": "DOKKHOLAB STUDIO",
+  "consistent_voice": true,
+  "duration": 59.95,
+  "format": "9:16",
+  "fps": 60,
+  "id": "proj_dynamic-bangla",
+  "language": "bangla",
+  "mode": "script",
+  "music_enabled": true,
+  "music_preset": "dokkho_ambient",
+  "natural_flow": true,
+  "output_name": "fb_apiary_voice_promo.mp4",
+  "overlays": [],
+  "scenes": [
+    {
+      "cameraRig": "punch_beat",
+      "counterLabel": "01 / 11",
+      "data": {
+        "items": [
+          "প্রতিটি ভিডিওর ভয়েসওভারের জন্য কি এখনো দামি বিদেশি টুলে মাসিক খরচ করছেন?"
+        ],
+        "number": "01",
+        "textLines": [
+          "প্রতিটি ভিডিওর ভয়েসওভারের জন্য কি এখনো দামি বিদেশি টুলে মাসিক খরচ করছেন?"
+        ],
+        "title": "",
+        "unit": ""
+      },
+      "effect": "fb_waveform_promo",
+      "end": 5.45,
+      "id": "scene_1",
+      "microLabel": "INTRO",
+      "sentences": [
+        "প্রতিটি ভিডিওর ভয়েসওভারের জন্য কি এখনো দামি বিদেশি টুলে মাসিক খরচ করছেন?"
+      ],
+      "stageStyle": "fb_dark_waveform",
+      "start": 0,
+      "text": "প্রতিটি ভিডিওর ভয়েসওভারের জন্য কি এখনো দামি বিদেশি টুলে মাসিক খরচ করছেন?",
+      "transition": "cross_zoom",
+      "voiceEnergy": "hook"
+    },
+    {
+      "cameraRig": "push_in",
+      "counterLabel": "02 / 11",
+      "data": {
+        "items": [
+          "এখন আপনার নিজের কণ্ঠের একটি পরিষ্কার নমুনা দিয়েই নিজের পিসিতে স্থায়ী ভয়েস প্রোফাইল তৈরি করুন।"
+        ],
+        "number": "",
+        "textLines": [
+          "এখন আপনার নিজের কণ্ঠের একটি পরিষ্কার নমুনা দিয়েই নিজের পিসিতে স্থায়ী ভয়েস প্রোফাইল তৈরি করুন।"
+        ],
+        "title": ""
+      },
+      "effect": "fb_waveform_promo",
+      "end": 10.9,
+      "id": "scene_2",
+      "microLabel": "POINT 01",
+      "sentences": [
+        "এখন আপনার নিজের কণ্ঠের একটি পরিষ্কার নমুনা দিয়েই নিজের পিসিতে স্থায়ী ভয়েস প্রোফাইল তৈরি করুন।"
+      ],
+      "stageStyle": "fb_dark_waveform",
+      "start": 5.45,
+      "text": "এখন আপনার নিজের কণ্ঠের একটি পরিষ্কার নমুনা দিয়েই নিজের পিসিতে স্থায়ী ভয়েস প্রোফাইল তৈরি করুন।",
+      "transition": "slide_up",
+      "voiceEnergy": "normal"
+    },
+    {
+      "cameraRig": "handheld_drift",
+      "counterLabel": "03 / 11",
+      "data": {
+        "items": [
+          "বাংলা কিংবা ইংরেজি যেকোনো স্ক্রিপ্ট লিখুন",
+          "সাথে সাথে প্রিভিউ শুনুন এবং হাই-কোয়ালিটি রেন্ডার নিন।"
+        ],
+        "number": "",
+        "textLines": [
+          "বাংলা কিংবা ইংরেজি যেকোনো স্ক্রিপ্ট লিখুন",
+          "সাথে সাথে প্রিভিউ শুনুন এবং হাই-কোয়ালিটি রেন্ডার নিন।"
+        ],
+        "title": ""
+      },
+      "effect": "fb_waveform_promo",
+      "end": 16.35,
+      "id": "scene_3",
+      "microLabel": "POINT 02",
+      "sentences": [
+        "বাংলা কিংবা ইংরেজি যেকোনো স্ক্রিপ্ট লিখুন, সাথে সাথে প্রিভিউ শুনুন এবং হাই-কোয়ালিটি রেন্ডার নিন।"
+      ],
+      "stageStyle": "fb_dark_waveform",
+      "start": 10.9,
+      "text": "বাংলা কিংবা ইংরেজি যেকোনো স্ক্রিপ্ট লিখুন, সাথে সাথে প্রিভিউ শুনুন এবং হাই-কোয়ালিটি রেন্ডার নিন।",
+      "transition": "slide_left",
+      "voiceEnergy": "normal"
+    },
+    {
+      "cameraRig": "orbit_tilt",
+      "counterLabel": "04 / 11",
+      "data": {
+        "items": [
+          "কোনো পেইড সাবস্ক্রিপশন ছাড়াই আজই ডকখোল্যাব স্টুডিওতে আপনার প্রথম ভিডিও তৈরি করুন!"
+        ],
+        "number": "",
+        "subtitle": "",
+        "textLines": [
+          "কোনো পেইড সাবস্ক্রিপশন ছাড়াই আজই ডকখোল্যাব স্টুডিওতে আপনার প্রথম ভিডিও তৈরি করুন!"
+        ],
+        "title": ""
+      },
+      "effect": "fb_waveform_promo",
+      "end": 21.8,
+      "id": "scene_4",
+      "microLabel": "POINT 03",
+      "sentences": [
+        "কোনো পেইড সাবস্ক্রিপশন ছাড়াই আজই ডকখোল্যাব স্টুডিওতে আপনার প্রথম ভিডিও তৈরি করুন!"
+      ],
+      "stageStyle": "fb_dark_waveform",
+      "start": 16.35,
+      "text": "কোনো পেইড সাবস্ক্রিপশন ছাড়াই আজই ডকখোল্যাব স্টুডিওতে আপনার প্রথম ভিডিও তৈরি করুন!",
+      "transition": "iris_wipe",
+      "voiceEnergy": "normal"
+    },
+    {
+      "cameraRig": "pull_out",
+      "counterLabel": "05 / 11",
+      "data": {
+        "chartData": [
+          24,
+          48,
+          72,
+          95
+        ],
+        "chartLabels": [
+          "P1",
+          "P2",
+          "P3",
+          "NOW"
+        ],
+        "items": [
+          "বিস্তারিত পয়েন্ট 4",
+          "বাস্তব উদাহরণ ও ডেটা",
+          "সহজ সমাধান"
+        ],
+        "number": "04",
+        "textLines": [
+          "বিস্তারিত পয়েন্ট 4",
+          "বাস্তব উদাহরণ ও ডেটা",
+          "সহজ সমাধান"
+        ],
+        "title": "ধাপ 4: মূল বিশ্লেষণ"
+      },
+      "effect": "fb_waveform_promo",
+      "end": 27.25,
+      "id": "scene_5",
+      "microLabel": "CHAPTER 04",
+      "sentences": [
+        "ধাপ 4: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে।"
+      ],
+      "stageStyle": "fb_dark_waveform",
+      "start": 21.8,
+      "text": "ধাপ 4: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে।",
+      "transition": "flip_3d",
+      "voiceEnergy": "normal"
+    },
+    {
+      "cameraRig": "punch_beat",
+      "counterLabel": "06 / 11",
+      "data": {
+        "chartData": [
+          24,
+          48,
+          72,
+          95
+        ],
+        "chartLabels": [
+          "P1",
+          "P2",
+          "P3",
+          "NOW"
+        ],
+        "items": [
+          "বিস্তারিত পয়েন্ট 5",
+          "বাস্তব উদাহরণ ও ডেটা",
+          "সহজ সমাধান"
+        ],
+        "number": "05",
+        "textLines": [
+          "বিস্তারিত পয়েন্ট 5",
+          "বাস্তব উদাহরণ ও ডেটা",
+          "সহজ সমাধান"
+        ],
+        "title": "ধাপ 5: মূল বিশ্লেষণ"
+      },
+      "effect": "fb_waveform_promo",
+      "end": 32.7,
+      "id": "scene_6",
+      "microLabel": "CHAPTER 05",
+      "sentences": [
+        "ধাপ 5: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে।"
+      ],
+      "stageStyle": "fb_dark_waveform",
+      "start": 27.25,
+      "text": "ধাপ 5: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে।",
+      "transition": "smooth_dissolve",
+      "voiceEnergy": "normal"
+    },
+    {
+      "cameraRig": "push_in",
+      "counterLabel": "07 / 11",
+      "data": {
+        "chartData": [
+          24,
+          48,
+          72,
+          95
+        ],
+        "chartLabels": [
+          "P1",
+          "P2",
+          "P3",
+          "NOW"
+        ],
+        "items": [
+          "বিস্তারিত পয়েন্ট 6",
+          "বাস্তব উদাহরণ ও ডেটা",
+          "সহজ সমাধান"
+        ],
+        "number": "06",
+        "textLines": [
+          "বিস্তারিত পয়েন্ট 6",
+          "বাস্তব উদাহরণ ও ডেটা",
+          "সহজ সমাধান"
+        ],
+        "title": "ধাপ 6: মূল বিশ্লেষণ"
+      },
+      "effect": "fb_waveform_promo",
+      "end": 38.15,
+      "id": "scene_7",
+      "microLabel": "CHAPTER 06",
+      "sentences": [
+        "ধাপ 6: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে।"
+      ],
+      "stageStyle": "fb_dark_waveform",
+      "start": 32.7,
+      "text": "ধাপ 6: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে।",
+      "transition": "cross_zoom",
+      "voiceEnergy": "normal"
+    },
+    {
+      "cameraRig": "handheld_drift",
+      "counterLabel": "08 / 11",
+      "data": {
+        "chartData": [
+          24,
+          48,
+          72,
+          95
+        ],
+        "chartLabels": [
+          "P1",
+          "P2",
+          "P3",
+          "NOW"
+        ],
+        "items": [
+          "বিস্তারিত পয়েন্ট 7",
+          "বাস্তব উদাহরণ ও ডেটা",
+          "সহজ সমাধান"
+        ],
+        "number": "07",
+        "textLines": [
+          "বিস্তারিত পয়েন্ট 7",
+          "বাস্তব উদাহরণ ও ডেটা",
+          "সহজ সমাধান"
+        ],
+        "title": "ধাপ 7: মূল বিশ্লেষণ"
+      },
+      "effect": "fb_waveform_promo",
+      "end": 43.6,
+      "id": "scene_8",
+      "microLabel": "CHAPTER 07",
+      "sentences": [
+        "ধাপ 7: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে।"
+      ],
+      "stageStyle": "fb_dark_waveform",
+      "start": 38.15,
+      "text": "ধাপ 7: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে।",
+      "transition": "slide_up",
+      "voiceEnergy": "question"
+    },
+    {
+      "cameraRig": "orbit_tilt",
+      "counterLabel": "09 / 11",
+      "data": {
+        "chartData": [
+          24,
+          48,
+          72,
+          95
+        ],
+        "chartLabels": [
+          "P1",
+          "P2",
+          "P3",
+          "NOW"
+        ],
+        "items": [
+          "বিস্তারিত পয়েন্ট 8",
+          "বাস্তব উদাহরণ ও ডেটা",
+          "সহজ সমাধান"
+        ],
+        "number": "08",
+        "textLines": [
+          "বিস্তারিত পয়েন্ট 8",
+          "বাস্তব উদাহরণ ও ডেটা",
+          "সহজ সমাধান"
+        ],
+        "title": "ধাপ 8: মূল বিশ্লেষণ"
+      },
+      "effect": "fb_waveform_promo",
+      "end": 49.05,
+      "id": "scene_9",
+      "microLabel": "CHAPTER 08",
+      "sentences": [
+        "ধাপ 8: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে।"
+      ],
+      "stageStyle": "fb_dark_waveform",
+      "start": 43.6,
+      "text": "ধাপ 8: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে।",
+      "transition": "slide_left",
+      "voiceEnergy": "normal"
+    },
+    {
+      "cameraRig": "pull_out",
+      "counterLabel": "10 / 11",
+      "data": {
+        "items": [
+          "সঠিক পরিকল্পনা",
+          "ধাপে ধাপে প্রয়োগ",
+          "ধারাবাহিক উন্নতি"
+        ],
+        "number": "100%",
+        "textLines": [
+          "সঠিক পরিকল্পনা",
+          "ধাপে ধাপে প্রয়োগ",
+          "ধারাবাহিক উন্নতি"
+        ],
+        "title": "মূল সারমর্ম"
+      },
+      "effect": "fb_waveform_promo",
+      "end": 54.5,
+      "id": "scene_10",
+      "microLabel": "TAKEAWAY",
+      "sentences": [
+        "মূল কথা হলো, লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style) সঠিকভাবে কাজে লাগাতে পারলে আপনার কাজের গতি ও মান দুটোই বহুগুণ বেড়ে যাবে।"
+      ],
+      "stageStyle": "fb_dark_waveform",
+      "start": 49.05,
+      "text": "মূল কথা হলো, লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style) সঠিকভাবে কাজে লাগাতে পারলে আপনার কাজের গতি ও মান দুটোই বহুগুণ বেড়ে যাবে।",
+      "transition": "iris_wipe",
+      "voiceEnergy": "lesson"
+    },
+    {
+      "cameraRig": "punch_beat",
+      "counterLabel": "11 / 11",
+      "data": {
+        "items": [
+          "প্রতিদিন নতুন ভিডিও",
+          "কমেন্টে আপনার প্রশ্ন লিখুন",
+          "শেয়ার করে পাশে থাকুন"
+        ],
+        "number": "FOLLOW",
+        "textLines": [
+          "প্রতিদিন নতুন ভিডিও",
+          "কমেন্টে আপনার প্রশ্ন লিখুন",
+          "শেয়ার করে পাশে থাকুন"
+        ],
+        "title": "ফলো করে রাখুন"
+      },
+      "effect": "fb_waveform_promo",
+      "end": 59.95,
+      "id": "scene_11",
+      "microLabel": "CTA · FOLLOW",
+      "sentences": [
+        "লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style) নিয়ে আরও সহজ গাইড ও টেমপ্লেট পেতে আমাদের চ্যানেলটা ফলো করে রাখুন এবং কমেন্টে আপনার মতামত জানান!"
+      ],
+      "stageStyle": "fb_dark_waveform",
+      "start": 54.5,
+      "text": "লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style) নিয়ে আরও সহজ গাইড ও টেমপ্লেট পেতে আমাদের চ্যানেলটা ফলো করে রাখুন এবং কমেন্টে আপনার মতামত জানান!",
+      "transition": "flip_3d",
+      "voiceEnergy": "cta"
+    }
+  ],
+  "script": "প্রতিটি ভিডিওর ভয়েসওভারের জন্য কি এখনো দামি বিদেশি টুলে মাসিক খরচ করছেন? এখন আপনার নিজের কণ্ঠের একটি পরিষ্কার নমুনা দিয়েই নিজের পিসিতে স্থায়ী ভয়েস প্রোফাইল তৈরি করুন। বাংলা কিংবা ইংরেজি যেকোনো স্ক্রিপ্ট লিখুন, সাথে সাথে প্রিভিউ শুনুন এবং হাই-কোয়ালিটি রেন্ডার নিন। কোনো পেইড সাবস্ক্রিপশন ছাড়াই আজই ডকখোল্যাব স্টুডিওতে আপনার প্রথম ভিডিও তৈরি করুন! ধাপ 4: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে। ধাপ 5: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে। ধাপ 6: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে। ধাপ 7: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে। ধাপ 8: লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)-এর এই অংশটি ভালোভাবে বুঝলে কাজ অনেক সহজ হয়ে যায় এবং সময়ও বাঁচে। মূল কথা হলো, লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style) সঠিকভাবে কাজে লাগাতে পারলে আপনার কাজের গতি ও মান দুটোই বহুগুণ বেড়ে যাবে। লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style) নিয়ে আরও সহজ গাইড ও টেমপ্লেট পেতে আমাদের চ্যানেলটা ফলো করে রাখুন এবং কমেন্টে আপনার মতামত জানান!",
+  "sfx_enabled": true,
+  "stageStyle": "fb_dark_waveform",
+  "style": {
+    "accent_color": "#A855F7",
+    "accent_secondary": "#2DD4BF",
+    "bangla_font": "HindSiliguriLocal",
+    "bg_color": "#04080C",
+    "body_font": "InterLocal",
+    "caption_animation": "scale_glow",
+    "caption_bottom_px": 235,
+    "caption_size": 42,
+    "caption_style": "bold_outline",
+    "card_bg": "#0A151B",
+    "card_border": "rgba(168,85,247,0.34)",
+    "corner_radius": 28,
+    "display_font": "PlusJakartaSansLocal",
+    "dot_grid_opacity": 0.24,
+    "glow_intensity": 0.55,
+    "id": "fb_dark_waveform",
+    "label": "Apiary Spark · Dark Waveform Voice Promo",
+    "mono_font": "JetBrainsMonoLocal",
+    "muted_color": "#94A3B8",
+    "show_dot_grid": true,
+    "stage_id": "fb_dark_waveform",
+    "text_color": "#F8FAFC"
+  },
+  "talkingHead": null,
+  "themeRef": {
+    "theme_id": "fb_apiary_voice_promo",
+    "theme_name": "Dark Waveform Voice-Clone Promo (Apiary Spark Style)",
+    "theme_version": "v1.0",
+    "source_url": "https://www.facebook.com/share/v/1F4mv2Peqx/?mibextid=wwXIfr",
+    "source_label": "Apiary Spark · Dark Waveform Voice Promo (fb.com/reel/1213034694623014)",
+    "category": "SaaS & Product"
+  },
+  "title": "লোকাল ভয়েস ক্লোনিং প্রোমো (Dark Waveform Style)",
+  "voice": "bn-BD-PradeepNeural",
+  "voice_mastering": true,
+  "voice_speed": 1,
+  "render_profile": "fast_30fps"
+}

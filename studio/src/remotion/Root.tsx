@@ -12,6 +12,7 @@ export const DEFAULT_PROJECT: ProjectData = {
   output_name: 'dokkholab-showcase.mp4',
   format: '16:9',
   fps: 30,
+  showTopInfoBar: false,
   duration: 24,
   voice: 'en-US-AndrewMultilingualNeural',
   voice_speed: 1.0,

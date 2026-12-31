@@ -1,0 +1,69 @@
+import React from 'react';
+import { interpolate, spring } from 'remotion';
+
+export interface CameraRigProps {
+  cameraPreset?: 'static' | 'zoom_in_deep' | 'zoom_out_reveal' | 'pan_left' | 'pan_right' | 'ken_burns' | 'focus_target';
+  cameraFocus?: { x?: number; y?: number; scale?: number };
+  triggerWord?: string;
+  audioData?: any;
+  localFrame: number;
+  durationFrames: number;
+  fps: number;
+  children: React.ReactNode;
+}
+
+export const CameraRig: React.FC<CameraRigProps> = ({
+  cameraPreset = 'ken_burns',
+  cameraFocus,
+  triggerWord,
+  audioData,
+  localFrame,
+  durationFrames,
+  fps,
+  children,
+}) => {
+  const progress = Math.min(1, Math.max(0, localFrame / Math.max(1, durationFrames)));
+  const smoothProg = spring({ frame: localFrame, fps, config: { damping: 22, stiffness: 80 } });
+
+  let scale = 1.0;
+  let translateX = 0;
+  let translateY = 0;
+  let originX = '50%';
+  let originY = '50%';
+
+  if (cameraPreset === 'zoom_in_deep') {
+    scale = interpolate(smoothProg, [0, 1], [1.0, 2.8]);
+  } else if (cameraPreset === 'zoom_out_reveal') {
+    scale = interpolate(smoothProg, [0, 1], [2.2, 1.0]);
+  } else if (cameraPreset === 'pan_left') {
+    scale = 1.35;
+    translateX = interpolate(smoothProg, [0, 1], [40, -40]);
+  } else if (cameraPreset === 'pan_right') {
+    scale = 1.35;
+    translateX = interpolate(smoothProg, [0, 1], [-40, 40]);
+  } else if (cameraPreset === 'ken_burns') {
+    scale = interpolate(progress, [0, 1], [1.0, 1.22]);
+    translateX = interpolate(progress, [0, 1], [0, 25]);
+    translateY = interpolate(progress, [0, 1], [0, -15]);
+  } else if (cameraPreset === 'focus_target' && cameraFocus) {
+    scale = cameraFocus.scale || 2.0;
+    originX = `${cameraFocus.x ?? 50}%`;
+    originY = `${cameraFocus.y ?? 50}%`;
+  }
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        overflow: 'hidden',
+        willChange: 'transform',
+        transform: `translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 0px) scale(${scale.toFixed(4)})`,
+        transformOrigin: `${originX} ${originY}`,
+        transition: 'transform 0.05s linear',
+      }}
+    >
+      {children}
+    </div>
+  );
+};

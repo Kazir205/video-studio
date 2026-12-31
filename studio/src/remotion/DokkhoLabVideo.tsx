@@ -23,6 +23,7 @@ import type {
   WorldChromeId,
 } from '../types/studio';
 import { EffectRenderer } from './effects/effectsGroupD';
+import { LiveAssetRenderer } from '../components/LiveAssets/catalog';
 import { ShaderBackdrop } from './effects/ShaderBackdrop';
 import { ThreeSceneCanvas } from './effects/ThreeSceneCanvas';
 import {
@@ -798,7 +799,8 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
   const hasMicro = Boolean(microLabel);
   const hasVoice = Boolean(project.voice_attribution && project.voice_attribution.trim());
   const hasCounter = Boolean(counterLabel);
-  const hasHeader = hasMicro || hasVoice || hasCounter;
+  const showInfoBar = Boolean(project.showTopInfoBar);
+  const hasHeader = showInfoBar && (hasMicro || hasVoice || hasCounter);
 
   const hudBg = style.light ? 'rgba(255, 255, 255, 0.88)' : 'rgba(20, 26, 33, 0.82)';
   const hudBorder = style.light ? 'rgba(15, 23, 42, 0.12)' : 'rgba(255, 255, 255, 0.12)';
@@ -1571,19 +1573,35 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
                     ...(baseTrans ? { transform: `scale(${effectScale}) ${baseTrans}` } : {}),
                   }}
                 >
-                  <EffectRenderer
-                    effect={activeScene.effect}
-                    {...(activeScene.data || {})}
-                    mediaSrc={validSceneMediaSrc || undefined}
-                    title={resolvedTitle}
-                    items={sceneItems}
-                    textLines={sceneTextLines}
-                    microLabel={activeScene.microLabel || ''}
-                    style={style}
-                    localFrame={localFrame}
-                    durationFrames={durFrames}
-                    fps={fps}
-                  />
+                  {activeScene.data?.liveAsset ? (
+                    <LiveAssetRenderer
+                      type={activeScene.data.liveAsset.type}
+                      title={activeScene.data.liveAsset.title || resolvedTitle}
+                      subtitle={activeScene.data.liveAsset.subtitle || activeScene.microLabel}
+                      icon={activeScene.data.liveAsset.icon || activeScene.data?.icon}
+                      accentColor={activeScene.data.liveAsset.accentColor || style.accent_color}
+                      items={sceneItems}
+                      localFrame={localFrame}
+                      fps={fps}
+                      style={style}
+                      compact={!isLandscape}
+                    />
+                  ) : (
+                    <EffectRenderer
+                      effect={activeScene.effect}
+                      {...(activeScene.data || {})}
+                      mediaSrc={validSceneMediaSrc || undefined}
+                      title={resolvedTitle}
+                      items={sceneItems}
+                      textLines={sceneTextLines}
+                      microLabel={activeScene.microLabel || ''}
+                      brandTag={activeScene.data?.brandTag || project.brandTag}
+                      style={style}
+                      localFrame={localFrame}
+                      durationFrames={durFrames}
+                      fps={fps}
+                    />
+                  )}
                 </div>
               );
             })()}

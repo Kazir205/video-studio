@@ -294,6 +294,13 @@ export interface SceneDataProps {
   scoreLabel?: string;
   hpPercent?: number;
   brandTag?: string;
+  liveAsset?: {
+    type: string;
+    title?: string;
+    subtitle?: string;
+    icon?: string;
+    accentColor?: string;
+  };
 }
 
 export interface StudioScene {
@@ -611,6 +618,7 @@ export interface ProjectData {
   customWidth?: number;
   customHeight?: number;
   fps: number;
+  showTopInfoBar?: boolean;
   render_profile?: 'turbo_720p' | 'fast_30fps' | 'master_60fps';
   duration: number;
   voice: string | LocalCloneVoiceSpec;
@@ -689,6 +697,7 @@ export function buildExternalAiPrompt(project: ProjectData): string {
     schema: 'dokkholab_llm_v2',
     title: project.title || 'My Explanatory Video',
     brandTag: project.brandTag || 'DOKKHOLAB STUDIO',
+    showTopInfoBar: project.showTopInfoBar ?? false,
     language: project.language || 'english',
     output_name: project.output_name || 'ai-generated-video.mp4',
     format: project.format || '16:9',
@@ -702,15 +711,19 @@ export function buildExternalAiPrompt(project: ProjectData): string {
       id: `scene_${idx + 1}`,
       effect: s.effect,
       stageStyle: s.stageStyle || project.stageStyle || project.style?.stage_id,
-      microLabel: s.microLabel,
       text: s.text,
-      data: s.data,
+      data: {
+        ...(s.data || {}),
+        liveAsset: s.data?.liveAsset || { type: 'metric_rocket', title: 'Key Growth Metric', subtitle: 'Live Analytics', accentColor: project.style?.accent_color || '#FF6B1A' },
+      },
     })),
   };
   return [
     'You are generating a complete dokkholab_llm_v2 JSON video blueprint for DokkhoLab Studio.',
-    `Target Format: ${project.format} (${dims.w}x${dims.h}). Language: ${project.language === 'bangla' ? 'Pure natural Bangladeshi Bangla (bn-BD, conversational আপনি/আপনার/আপনাদের, use পার্সেন্ট not শতাংশ)' : 'Crisp spoken English'}.`,
-    'Output ONLY valid JSON (matching the structure, style, colors, effects, and schema below). Do NOT remove themeRef or style. Fill scenes[] with engaging spoken narration (text), punchy visual headlines (data.title), stats (data.number / data.items / data.chartData), and optional imageQuery search phrases.',
+    `Target Format: ${project.format} (${dims.w}x${dims.h}). Language: ${project.language === 'bangla' ? 'Pure natural Bangladeshi Bangla (bn-BD, conversational আপনি/আপনার/আপনাদের)' : 'Crisp spoken English'}.`,
+    'Available Live Animated Assets (`data.liveAsset.type`): network_pulse, terminal_live, metric_rocket, shield_vault, ai_core_wave, pipeline_flow, scanner_card, global_ping. Use them inside scene data for zero-lag animated components.',
+    'Trigger Words (`triggerWord` on popups/overlays): match spoken words from audio_data.words for speech-synced reveals.',
+    'Output ONLY valid JSON (matching the structure, style, colors, effects, and schema below).',
     '',
     JSON.stringify(slimSkeleton, null, 2),
   ].join('\n');

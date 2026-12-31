@@ -798,7 +798,11 @@ export const ModeAScriptLeftPane: React.FC<ModeAScriptStudioProps> = ({
               </label>
             </div>
 
-            <div className="dl-card" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div className="dl-card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 600 }}>
+                <input type="checkbox" checked={Boolean(project.showTopInfoBar)} onChange={(e) => patch({ showTopInfoBar: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
+                Show Top Info Bar (Micro-Label & Scene Counter)
+              </label>
               <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12 }}>
                 <input type="checkbox" checked={project.music_enabled} onChange={(e) => patch({ music_enabled: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
                 Background Music ({project.music_enabled ? 'On' : 'Off'})

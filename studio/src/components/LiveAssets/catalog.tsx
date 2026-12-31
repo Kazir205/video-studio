@@ -31,6 +31,7 @@ export const LIVE_ASSETS_CATALOG = [
   { id: 'metric_rocket', label: 'Metric Rocket & Trend Line', description: 'Animated KPI counter + trend sparkline' },
   { id: 'shield_vault', label: 'Shield Vault Security Lock', description: 'Cybersecurity lock with rotating radar rings and verified pulse' },
   { id: 'ai_core_wave', label: 'AI Core Equalizer Wave', description: 'Pulsing neural orb + audio-reactive equalizer bars' },
+  { id: 'neural_network_3d', label: 'Neural Network 3D Core', description: '3D neural constellation and signal core' },
   { id: 'pipeline_flow', label: 'Architecture Pipeline Flow', description: '3-to-5 stage animated architecture chain' },
   { id: 'scanner_card', label: 'Laser Scanner Document Card', description: 'Document card with smooth vertical laser scan beam' },
   { id: 'global_ping', label: 'Global Radar Ping Grid', description: 'Vector grid globe with expanding radar ping rings' },
@@ -49,6 +50,7 @@ export const LiveAssetRenderer: React.FC<LiveAssetProps> = (props) => {
     case 'shield_vault':
       return <ShieldVault {...props} />;
     case 'ai_core_wave':
+    case 'neural_network_3d':
       return <AiCoreWave {...props} />;
     case 'pipeline_flow':
       return <PipelineFlow {...props} />;

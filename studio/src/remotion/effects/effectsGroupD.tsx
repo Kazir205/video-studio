@@ -1,4 +1,6 @@
 import React from 'react';
+import { AssetErrorBoundary } from '../../components/AssetErrorBoundary';
+import { ChartRenderer } from '../../components/Charts/catalog';
 import { Img, interpolate } from 'remotion';
 import type { EffectId } from '../../types/studio';
 import { ChatTakeoverEffect, ChecklistPopEffect, FrameEscapeEffect, OrbitEffect, SnapZoomEffect } from './effectsGroupA';
@@ -474,6 +476,35 @@ export const PhoneMockupEffect: React.FC<EffectComponentProps> = ({
   );
 };
 
+const normalizeChartSeries = (rawProps: Record<string, unknown>) => {
+const rawData = rawProps.data;
+if (Array.isArray(rawData) && rawData.length > 0) {
+return rawData.map((pt, idx) => {
+  const item = (pt && typeof pt === 'object' ? pt : {}) as Record<string, unknown>;
+  const val = Number(item.value);
+  return {
+    label: String(item.label ?? `P`),
+    value: Number.isFinite(val) ? val : 0,
+    color: typeof item.color === 'string' ? item.color : undefined,
+  };
+});
+}
+const seriesArr = Array.isArray(rawProps.series) ? rawProps.series : [];
+const labelsArr = Array.isArray(rawProps.labels) ? rawProps.labels : [];
+const firstSeries = (seriesArr[0] && typeof seriesArr[0] === 'object' ? seriesArr[0] : {}) as Record<string, unknown>;
+const valuesArr = Array.isArray(firstSeries.values) ? firstSeries.values : [];
+if (valuesArr.length > 0) {
+return valuesArr.map((v, idx) => {
+  const num = Number(v);
+  return { label: String(labelsArr[idx] ?? `M`), value: Number.isFinite(num) ? num : 0 };
+});
+}
+return [
+{ label: 'Jan', value: 12 }, { label: 'Mar', value: 19 }, { label: 'May', value: 27 },
+{ label: 'Jul', value: 34 }, { label: 'Sep', value: 48 }, { label: 'Nov', value: 62 },
+];
+};
+
 export const EffectRenderer: React.FC<EffectComponentProps & { effect: EffectId }> = ({ effect, ...props }) => {
   switch (effect) {
     case 'orbit':
@@ -562,7 +593,28 @@ export const EffectRenderer: React.FC<EffectComponentProps & { effect: EffectId 
       return <WasBentoAnalyticsEffect {...props} />;
     case 'was_glass_receipt':
       return <WasGlassReceiptEffect {...props} />;
-    case 'ref_code_benchmark':
+case 'line_area_chart' as EffectId: {
+  const p = props as Record<string, unknown>;
+  const styleObj = (p.style && typeof p.style === 'object' ? p.style : {}) as Record<string, unknown>;
+  const accent = typeof p.accentColor === 'string' ? p.accentColor : typeof styleObj.accent_color === 'string' ? styleObj.accent_color : '#FF6B2B';
+  return (
+    <AssetErrorBoundary label="line_area_chart">
+      <div style={{ width: '100%', maxWidth: 920, margin: '0 auto' }}>
+        <ChartRenderer
+          type="line_area_chart"
+          title={typeof p.title === 'string' ? p.title : 'Trend'}
+          subtitle={typeof p.subtitle === 'string' ? p.subtitle : undefined}
+          unit={typeof p.unit === 'string' ? p.unit : undefined}
+          accentColor={accent}
+          data={normalizeChartSeries(p)}
+          localFrame={typeof p.localFrame === 'number' ? p.localFrame : 0}
+          fps={typeof p.fps === 'number' ? p.fps : 30}
+        />
+      </div>
+    </AssetErrorBoundary>
+  );
+}
+case 'ref_code_benchmark':
       return <RefCodeBenchmarkEffect {...props} />;
     case 'ref_countdown_constellation':
       return <RefCountdownConstellationEffect {...props} />;

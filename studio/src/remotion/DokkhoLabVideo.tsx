@@ -526,11 +526,12 @@ function computeTransitionStyle(
   durationFrames: number,
   fps: number,
 ): { containerStyle: React.CSSProperties; flashOpacity: number } {
-  const enter = spring({
+  const enterRaw = spring({
     frame: localFrame,
     fps,
     config: { damping: 16, stiffness: 190, mass: 0.85 },
   });
+  const enter = Math.max(0.25, enterRaw);
   const exit =
     durationFrames > 20 && localFrame > durationFrames - 8
       ? interpolate(localFrame, [durationFrames - 8, durationFrames], [1, 0.76], { extrapolateRight: 'clamp' })
@@ -784,26 +785,30 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
   const rawMicro = isTalkingHead ? project.brandTag : activeScene?.microLabel;
   const microLabel = rawMicro != null && String(rawMicro).trim() !== '' ? String(rawMicro).trim().toUpperCase() : '';
 
+  const rawSceneData = activeScene?.data || {};
+  const sceneHeadline = (rawSceneData as any).title || (rawSceneData as any).headline || (rawSceneData as any).heading || (activeScene as any).headline || (activeScene as any).heading || '';
+  const sceneBodyList = (rawSceneData as any).items || (rawSceneData as any).body || (rawSceneData as any).visuals || (activeScene as any).body || (activeScene as any).visuals || [];
+
   const sceneItems = activeScene
-    ? Array.isArray(activeScene.data?.items)
-      ? activeScene.data.items.filter(Boolean)
-      : activeScene.data?.items
-        ? [String(activeScene.data.items)]
+    ? Array.isArray(sceneBodyList)
+      ? sceneBodyList.filter(Boolean)
+      : sceneBodyList
+        ? [String(sceneBodyList)]
         : Array.isArray(activeScene.sentences)
           ? activeScene.sentences.filter(Boolean)
-          : activeScene.text
-            ? [activeScene.text]
+          : activeScene.text || (activeScene as any).narration
+            ? [activeScene.text || (activeScene as any).narration]
             : []
     : [];
   const sceneTextLines = activeScene
-    ? Array.isArray(activeScene.data?.textLines)
-      ? activeScene.data.textLines.filter(Boolean)
-      : activeScene.data?.textLines
-        ? [String(activeScene.data.textLines)]
+    ? Array.isArray(rawSceneData.textLines)
+      ? rawSceneData.textLines.filter(Boolean)
+      : rawSceneData.textLines
+        ? [String(rawSceneData.textLines)]
         : Array.isArray(activeScene.sentences)
           ? activeScene.sentences.filter(Boolean)
-          : activeScene.text
-            ? [activeScene.text]
+          : activeScene.text || (activeScene as any).narration
+            ? [activeScene.text || (activeScene as any).narration]
             : []
     : [];
   const isFocalHeadingOnlyEffect = Boolean(
@@ -811,7 +816,7 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
   );
   const resolvedTitle = activeScene
     ? resolveHeading(
-        activeScene.data?.title,
+        sceneHeadline,
         activeScene.microLabel,
         isFocalHeadingOnlyEffect ? undefined : sceneItems,
         isFocalHeadingOnlyEffect ? undefined : sceneTextLines

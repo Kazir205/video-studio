@@ -678,11 +678,39 @@ def import_and_repair_llm_json(
     for i, sc in enumerate(raw_scenes, start=1):
         if not isinstance(sc, dict):
             continue
-        text = str(sc.get("text") or "").strip()
+        data = copy.deepcopy(sc.get("data") or {})
+        if not isinstance(data, dict):
+            data = {}
+
+        # Normalize alternative imported fields (headline, stat, narration, body, visuals)
+        if not sc.get("text"):
+            alt_text = sc.get("narration") or sc.get("speech") or sc.get("script") or data.get("narration") or data.get("speech") or ""
+            text = str(alt_text).strip()
+        else:
+            text = str(sc.get("text") or "").strip()
+
         if not text:
-            data_tmp = sc.get("data") or {}
-            text = str(data_tmp.get("title") or f"Scene {i} update.").strip()
+            fallback_title = sc.get("headline") or sc.get("heading") or data.get("headline") or data.get("heading") or data.get("title") or f"Scene {i} update."
+            text = str(fallback_title).strip()
             repairs.append(f"Scene {i}: generated fallback spoken text")
+
+        if not data.get("title"):
+            h_val = sc.get("headline") or sc.get("heading") or data.get("headline") or data.get("heading") or ""
+            if h_val:
+                data["title"] = str(h_val).strip()
+
+        if not data.get("number"):
+            s_val = sc.get("stat") or sc.get("metric") or data.get("stat") or data.get("metric") or ""
+            if s_val:
+                data["number"] = str(s_val).strip()
+
+        if not data.get("items") and not data.get("textLines"):
+            b_val = sc.get("body") or sc.get("description") or sc.get("content") or sc.get("visuals") or sc.get("visual") or data.get("body") or data.get("description") or data.get("content") or data.get("visuals") or data.get("visual") or ""
+            if b_val:
+                if isinstance(b_val, list):
+                    data["items"] = [str(x).strip() for x in b_val if x]
+                else:
+                    data["items"] = [str(b_val).strip()]
 
         fallback_eff = target_effects[(i - 1) % len(target_effects)] if target_effects else "headline_stack"
         eff_raw = str(sc.get("effect") or "").strip()
@@ -721,13 +749,17 @@ def import_and_repair_llm_json(
         except (TypeError, ValueError):
             dur = word_est
 
-        s0 = round(cursor, 2)
-        s1 = round(cursor + dur, 2)
-        cursor = s1
+        try:
+            if raw_start is not None and float(raw_start) >= 0:
+                s0 = round(float(raw_start), 2)
+            else:
+                s0 = round(cursor, 2)
+        except (TypeError, ValueError):
+            s0 = round(cursor, 2)
 
-        data = copy.deepcopy(sc.get("data") or {})
-        if not isinstance(data, dict):
-            data = {}
+        s1 = round(s0 + dur, 2)
+        cursor = max(cursor, s1)
+
         if data.get("icon") and str(data["icon"]) not in VALID_ICON_SET:
             data["icon"] = ICON_CATALOG[i % len(ICON_CATALOG)]
         if not data.get("icon"):

@@ -16,3 +16,5 @@ uploads/
 
 samples/
 *.mp4
+
+studio/.remotion_bundle/

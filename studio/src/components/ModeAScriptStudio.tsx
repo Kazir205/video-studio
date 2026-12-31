@@ -44,6 +44,8 @@ import {
 } from '../types/studio';
 import { StyleAndPresetsDrawer } from './StyleAndPresetsDrawer';
 import { VoiceClonePanel } from './VoiceClonePanel';
+import { CHARTS_CATALOG } from './Charts/catalog';
+import { LIVE_ASSETS_CATALOG } from './LiveAssets/catalog';
 
 interface ModeAScriptStudioProps {
   project: ProjectData;
@@ -1173,6 +1175,30 @@ export const ModeASceneInspector: React.FC<{
                 ))}
               </select>
               {effMeta && <span style={{ fontSize: 11, color: 'var(--muted)' }}>{effMeta.desc}</span>}
+            </div>
+
+            <div className="dl-field">
+              <span className="dl-label">Quick Insert: Charts &amp; Live Motion Assets</span>
+              <select
+                className="dl-select"
+                value={scene.effect}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val) patchScene({ effect: val as any });
+                }}
+              >
+                <option value={scene.effect}>-- Select Chart or Live Asset --</option>
+                <optgroup label="Animated Charts (8)">
+                  {CHARTS_CATALOG.map((c) => (
+                    <option key={c.id} value={c.id}>{c.label}</option>
+                  ))}
+                </optgroup>
+                <optgroup label="Live Motion Assets (10)">
+                  {LIVE_ASSETS_CATALOG.map((la) => (
+                    <option key={la.id} value={la.id}>{la.label}</option>
+                  ))}
+                </optgroup>
+              </select>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>

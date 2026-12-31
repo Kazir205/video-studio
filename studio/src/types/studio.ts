@@ -721,7 +721,8 @@ export function buildExternalAiPrompt(project: ProjectData): string {
   return [
     'You are generating a complete dokkholab_llm_v2 JSON video blueprint for DokkhoLab Studio.',
     `Target Format: ${project.format} (${dims.w}x${dims.h}). Language: ${project.language === 'bangla' ? 'Pure natural Bangladeshi Bangla (bn-BD, conversational আপনি/আপনার/আপনাদের)' : 'Crisp spoken English'}.`,
-    'Available Live Animated Assets (`data.liveAsset.type`): network_pulse, terminal_live, metric_rocket, shield_vault, ai_core_wave, pipeline_flow, scanner_card, global_ping. Use them inside scene data for zero-lag animated components.',
+    'Available Animated Charts (`scene.effect`): bar_chart_animated, line_area_chart, donut_ring_chart, racing_bar_chart, comparison_versus, funnel_pyramid, scatter_bubble_plot, kpi_ticker_grid.',
+    'Available Live Animated Assets (`scene.effect` or `data.liveAsset.type`): silicon_chip_zoom, server_rack_datacenter, network_pulse, terminal_live, metric_rocket, shield_vault, ai_core_wave, pipeline_flow, scanner_card, global_ping.',
     'Trigger Words (`triggerWord` on popups/overlays): match spoken words from audio_data.words for speech-synced reveals.',
     'Output ONLY valid JSON (matching the structure, style, colors, effects, and schema below).',
     '',

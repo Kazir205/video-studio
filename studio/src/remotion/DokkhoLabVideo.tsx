@@ -23,7 +23,9 @@ import type {
   WorldChromeId,
 } from '../types/studio';
 import { EffectRenderer } from './effects/effectsGroupD';
+import { ChartRenderer } from '../components/Charts/catalog';
 import { LiveAssetRenderer } from '../components/LiveAssets/catalog';
+import { CameraRig } from '../components/CameraRig';
 import { ShaderBackdrop } from './effects/ShaderBackdrop';
 import { ThreeSceneCanvas } from './effects/ThreeSceneCanvas';
 import {
@@ -699,6 +701,30 @@ function resolveTriggerWordStartSec(
   }
   return defaultStartSec;
 }
+
+const CHART_TYPES = [
+  'bar_chart_animated',
+  'line_area_chart',
+  'donut_ring_chart',
+  'racing_bar_chart',
+  'comparison_versus',
+  'funnel_pyramid',
+  'scatter_bubble_plot',
+  'kpi_ticker_grid',
+];
+
+const LIVE_ASSET_TYPES = [
+  'silicon_chip_zoom',
+  'server_rack_datacenter',
+  'ai_core_wave',
+  'global_ping',
+  'metric_rocket',
+  'network_pulse',
+  'pipeline_flow',
+  'scanner_card',
+  'shield_vault',
+  'terminal_live',
+];
 
 export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
   const frame = useCurrentFrame();
@@ -1573,35 +1599,82 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
                     ...(baseTrans ? { transform: `scale(${effectScale}) ${baseTrans}` } : {}),
                   }}
                 >
-                  {activeScene.data?.liveAsset ? (
-                    <LiveAssetRenderer
-                      type={activeScene.data.liveAsset.type}
-                      title={activeScene.data.liveAsset.title || resolvedTitle}
-                      subtitle={activeScene.data.liveAsset.subtitle || activeScene.microLabel}
-                      icon={activeScene.data.liveAsset.icon || activeScene.data?.icon}
-                      accentColor={activeScene.data.liveAsset.accentColor || style.accent_color}
-                      items={sceneItems}
-                      localFrame={localFrame}
-                      fps={fps}
-                      style={style}
-                      compact={!isLandscape}
-                    />
-                  ) : (
-                    <EffectRenderer
-                      effect={activeScene.effect}
-                      {...(activeScene.data || {})}
-                      mediaSrc={validSceneMediaSrc || undefined}
-                      title={resolvedTitle}
-                      items={sceneItems}
-                      textLines={sceneTextLines}
-                      microLabel={activeScene.microLabel || ''}
-                      brandTag={activeScene.data?.brandTag || project.brandTag}
-                      style={style}
-                      localFrame={localFrame}
-                      durationFrames={durFrames}
-                      fps={fps}
-                    />
-                  )}
+                  <CameraRig
+                    cameraPreset={(() => {
+                      const rm: Record<string, 'static' | 'zoom_in_deep' | 'zoom_out_reveal' | 'pan_left' | 'pan_right' | 'ken_burns' | 'focus_target'> = {
+                        zoom_in_deep: 'zoom_in_deep',
+                        zoom_out_reveal: 'zoom_out_reveal',
+                        pan_left: 'pan_left',
+                        pan_right: 'pan_right',
+                        focus_target: 'focus_target',
+                        static: 'static',
+                        ken_burns: 'ken_burns',
+                        push_in: 'zoom_in_deep',
+                        pull_out: 'zoom_out_reveal',
+                        slow_push: 'ken_burns',
+                        handheld_drift: 'ken_burns',
+                        parallax: 'pan_left',
+                        orbit_tilt: 'pan_right',
+                        punch_beat: 'zoom_in_deep',
+                        kinetic_shake: 'ken_burns',
+                      };
+                      return rm[activeScene.cameraRig || 'ken_burns'] || 'ken_burns';
+                    })()}
+                    localFrame={localFrame}
+                    durationFrames={durFrames}
+                    fps={fps}
+                  >
+                    {CHART_TYPES.includes(activeScene.effect) ? (
+                      <ChartRenderer
+                        type={activeScene.effect}
+                        title={resolvedTitle}
+                        subtitle={activeScene.microLabel}
+                        unit={activeScene.data?.unit || ''}
+                        accentColor={style.accent_color}
+                        data={
+                          activeScene.data?.chartData
+                            ? activeScene.data.chartData.map((v, i) => ({
+                                label: activeScene.data.chartLabels?.[i] || `Item ${i + 1}`,
+                                value: v,
+                                color: style.accent_color,
+                              }))
+                            : undefined
+                        }
+                        highlightIndex={0}
+                        localFrame={localFrame}
+                        fps={fps}
+                        compact={!isLandscape}
+                      />
+                    ) : LIVE_ASSET_TYPES.includes(activeScene.effect) || activeScene.data?.liveAsset ? (
+                      <LiveAssetRenderer
+                        type={LIVE_ASSET_TYPES.includes(activeScene.effect) ? activeScene.effect : activeScene.data?.liveAsset?.type || 'metric_rocket'}
+                        title={activeScene.data?.liveAsset?.title || resolvedTitle}
+                        subtitle={activeScene.data?.liveAsset?.subtitle || activeScene.microLabel}
+                        icon={activeScene.data?.liveAsset?.icon || activeScene.data?.icon}
+                        accentColor={activeScene.data?.liveAsset?.accentColor || style.accent_color}
+                        items={sceneItems}
+                        localFrame={localFrame}
+                        fps={fps}
+                        style={style}
+                        compact={!isLandscape}
+                      />
+                    ) : (
+                      <EffectRenderer
+                        effect={activeScene.effect}
+                        {...(activeScene.data || {})}
+                        mediaSrc={validSceneMediaSrc || undefined}
+                        title={resolvedTitle}
+                        items={sceneItems}
+                        textLines={sceneTextLines}
+                        microLabel={activeScene.microLabel || ''}
+                        brandTag={activeScene.data?.brandTag || project.brandTag}
+                        style={style}
+                        localFrame={localFrame}
+                        durationFrames={durFrames}
+                        fps={fps}
+                      />
+                    )}
+                  </CameraRig>
                 </div>
               );
             })()}

@@ -598,7 +598,7 @@ case 'line_area_chart' as EffectId: {
   const styleObj = (p.style && typeof p.style === 'object' ? p.style : {}) as Record<string, unknown>;
   const accent = typeof p.accentColor === 'string' ? p.accentColor : typeof styleObj.accent_color === 'string' ? styleObj.accent_color : '#FF6B2B';
   return (
-    <AssetErrorBoundary label="line_area_chart">
+    <AssetErrorBoundary>
       <div style={{ width: '100%', maxWidth: 920, margin: '0 auto' }}>
         <ChartRenderer
           type="line_area_chart"

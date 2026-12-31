@@ -163,7 +163,7 @@ export const RemotionRoot: React.FC = () => {
       id="DokkhoLabVideo"
       component={DokkhoLabVideo as unknown as React.ComponentType<Record<string, unknown>>}
       durationInFrames={600}
-      fps={60}
+      fps={30}
       width={1080}
       height={1920}
       defaultProps={{ project: DEFAULT_PROJECT }}
@@ -175,7 +175,7 @@ export const RemotionRoot: React.FC = () => {
           fps?: number;
           durationInFrames?: number;
         };
-        const fps = Number(p.fps || p.project?.fps || 60);
+        const fps = Number(p.fps || p.project?.fps || 30);
         const resolved = resolveProjectDimensions(p.project);
         const w = Number(p.width || resolved.w);
         const h = Number(p.height || resolved.h);

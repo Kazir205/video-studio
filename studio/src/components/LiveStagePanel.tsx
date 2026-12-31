@@ -126,7 +126,7 @@ export const LiveStagePanel: React.FC<LiveStagePanelProps> = ({
     return verification;
   }, [verification, activePlatformIdx]);
 
-  const fps = project.fps || 60;
+  const fps = project.fps || 30;
   const dims = resolveProjectDimensions(project);
   const durationSec = Math.max(2, Number(project.duration || 10));
   const durationFrames = Math.max(60, Math.round(durationSec * fps));

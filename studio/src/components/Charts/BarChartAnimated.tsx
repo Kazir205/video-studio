@@ -6,7 +6,7 @@ export interface ChartComponentProps {
   subtitle?: string;
   unit?: string;
   accentColor?: string;
-  data?: Array<{ label: string; value: number; color?: string }>;
+  data?: Array<{ label: string; value: number; color?: string }> | any[];
   highlightIndex?: number;
   localFrame?: number;
   fps?: number;
@@ -28,7 +28,22 @@ export const BarChartAnimated: React.FC<ChartComponentProps> = ({
   fps = 30,
 }) => {
   const anim = spring({ frame: localFrame, fps, config: { damping: 14, stiffness: 90 } });
-  const maxVal = Math.max(...data.map((d) => d.value), 1);
+  const rawList = Array.isArray(data) && data.length > 0 ? data : [
+    { label: 'Metric A', value: 1200 },
+    { label: 'Metric B', value: 3400 },
+    { label: 'Metric C', value: 8900 },
+  ];
+  const normalized = rawList.map((d: any, idx: number) => {
+    if (typeof d === 'object' && d !== null) {
+      return {
+        label: String(d.label || d.name || `Item ${idx + 1}`),
+        value: Number(d.value ?? d.val ?? 500 * (idx + 1)),
+        color: d.color,
+      };
+    }
+    return { label: `Item ${idx + 1}`, value: Number(d) || 500 * (idx + 1) };
+  });
+  const maxVal = Math.max(...normalized.map((d) => d.value), 1);
 
   return (
     <div style={{ position: 'relative', width: '100%', padding: 32, borderRadius: 24, background: 'rgba(15,23,42,0.92)', border: `1.5px solid ${accentColor}55`, display: 'flex', flexDirection: 'column', gap: 20, color: '#F8FAFC' }}>
@@ -40,7 +55,7 @@ export const BarChartAnimated: React.FC<ChartComponentProps> = ({
         <span style={{ padding: '6px 14px', borderRadius: 99, background: `${accentColor}22`, color: accentColor, fontSize: 13, fontWeight: 700 }}>{unit}</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 8 }}>
-        {data.map((d, i) => {
+        {normalized.map((d, i) => {
           const isHigh = i === highlightIndex;
           const barW = Math.max(12, Math.round((d.value / maxVal) * 100 * anim));
           return (
@@ -50,7 +65,7 @@ export const BarChartAnimated: React.FC<ChartComponentProps> = ({
                 <span style={{ fontFamily: 'monospace', color: isHigh ? accentColor : '#FFFFFF' }}>{Math.round(d.value * anim).toLocaleString()} {unit}</span>
               </div>
               <div style={{ width: '100%', height: 16, borderRadius: 8, background: 'rgba(255,255,255,0.06)', overflow: 'hidden' }}>
-                <div style={{ width: `${barW}%`, height: '100%', borderRadius: 8, background: isHigh ? accentColor : 'rgba(255,255,255,0.25)', boxShadow: isHigh ? `0 0 16px ${accentColor}` : 'none' }} />
+                <div style={{ width: `${barW}%`, height: '100%', borderRadius: 8, background: d.color || (isHigh ? accentColor : 'rgba(255,255,255,0.25)'), boxShadow: isHigh ? `0 0 16px ${accentColor}` : 'none' }} />
               </div>
             </div>
           );

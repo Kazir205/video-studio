@@ -17,6 +17,20 @@ export const KpiTickerGrid: React.FC<ChartComponentProps> = ({
   fps = 30,
 }) => {
   const anim = spring({ frame: localFrame, fps, config: { damping: 14, stiffness: 90 } });
+  const rawList = Array.isArray(data) && data.length > 0 ? data : [
+    { label: 'Metric 1', value: 95 },
+    { label: 'Metric 2', value: 88 },
+  ];
+  const normalized = rawList.map((d: any, idx: number) => {
+    if (typeof d === 'object' && d !== null) {
+      return {
+        label: String(d.label || d.name || `Metric ${idx + 1}`),
+        value: Number(d.value ?? d.val ?? 75 * (idx + 1)),
+        color: d.color,
+      };
+    }
+    return { label: `Metric ${idx + 1}`, value: Number(d) || 75 * (idx + 1) };
+  });
 
   return (
     <div style={{ position: 'relative', width: '100%', padding: 32, borderRadius: 24, background: 'rgba(15,23,42,0.92)', border: `1.5px solid ${accentColor}55`, display: 'flex', flexDirection: 'column', gap: 20, color: '#F8FAFC' }}>
@@ -28,7 +42,7 @@ export const KpiTickerGrid: React.FC<ChartComponentProps> = ({
         <span style={{ padding: '6px 14px', borderRadius: 99, background: `${accentColor}22`, color: accentColor, fontSize: 13, fontWeight: 700 }}>{unit}</span>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 4 }}>
-        {data.map((d, i) => (
+        {normalized.map((d, i) => (
           <div key={d.label} style={{ padding: 18, borderRadius: 16, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: 6 }}>
             <span style={{ fontSize: 12, color: '#94A3B8', fontWeight: 600 }}>{d.label}</span>
             <span style={{ fontFamily: 'monospace', fontSize: 28, fontWeight: 900, color: d.color || accentColor }}>{Math.round(d.value * anim)}</span>

@@ -17,6 +17,20 @@ export const FunnelPyramid: React.FC<ChartComponentProps> = ({
   fps = 30,
 }) => {
   const anim = spring({ frame: localFrame, fps, config: { damping: 15, stiffness: 85 } });
+  const rawList = Array.isArray(data) && data.length > 0 ? data : [
+    { label: 'Stage 1', value: 100 },
+    { label: 'Stage 2', value: 70 },
+    { label: 'Stage 3', value: 40 },
+  ];
+  const normalized = rawList.map((d: any, idx: number) => {
+    if (typeof d === 'object' && d !== null) {
+      return {
+        label: String(d.label || d.name || `Tier ${idx + 1}`),
+        value: Number(d.value ?? d.val ?? Math.max(20, 100 - idx * 25)),
+      };
+    }
+    return { label: `Tier ${idx + 1}`, value: Number(d) || Math.max(20, 100 - idx * 25) };
+  });
 
   return (
     <div style={{ position: 'relative', width: '100%', padding: 32, borderRadius: 24, background: 'rgba(15,23,42,0.92)', border: `1.5px solid ${accentColor}55`, display: 'flex', flexDirection: 'column', gap: 20, color: '#F8FAFC' }}>
@@ -28,7 +42,7 @@ export const FunnelPyramid: React.FC<ChartComponentProps> = ({
         <span style={{ padding: '6px 14px', borderRadius: 99, background: `${accentColor}22`, color: accentColor, fontSize: 13, fontWeight: 700 }}>{unit}</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', marginTop: 8 }}>
-        {data.map((d, i) => {
+        {normalized.map((d, i) => {
           const widthPct = Math.max(35, Math.round(d.value * anim));
           const op = 0.35 + (i * 0.18);
           return (

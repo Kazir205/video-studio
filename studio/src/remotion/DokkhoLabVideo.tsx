@@ -26,6 +26,7 @@ import { EffectRenderer } from './effects/effectsGroupD';
 import { ChartRenderer } from '../components/Charts/catalog';
 import { LiveAssetRenderer } from '../components/LiveAssets/catalog';
 import { CameraRig } from '../components/CameraRig';
+import { AssetErrorBoundary } from '../components/AssetErrorBoundary';
 import { ShaderBackdrop } from './effects/ShaderBackdrop';
 import { ThreeSceneCanvas } from './effects/ThreeSceneCanvas';
 import {
@@ -1624,56 +1625,58 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
                     durationFrames={durFrames}
                     fps={fps}
                   >
-                    {CHART_TYPES.includes(activeScene.effect) ? (
-                      <ChartRenderer
-                        type={activeScene.effect}
-                        title={resolvedTitle}
-                        subtitle={activeScene.microLabel}
-                        unit={activeScene.data?.unit || ''}
-                        accentColor={style.accent_color}
-                        data={
-                          activeScene.data?.chartData
-                            ? activeScene.data.chartData.map((v, i) => ({
-                                label: activeScene.data.chartLabels?.[i] || `Item ${i + 1}`,
-                                value: v,
-                                color: style.accent_color,
-                              }))
-                            : undefined
-                        }
-                        highlightIndex={0}
-                        localFrame={localFrame}
-                        fps={fps}
-                        compact={!isLandscape}
-                      />
-                    ) : LIVE_ASSET_TYPES.includes(activeScene.effect) || activeScene.data?.liveAsset ? (
-                      <LiveAssetRenderer
-                        type={LIVE_ASSET_TYPES.includes(activeScene.effect) ? activeScene.effect : activeScene.data?.liveAsset?.type || 'metric_rocket'}
-                        title={activeScene.data?.liveAsset?.title || resolvedTitle}
-                        subtitle={activeScene.data?.liveAsset?.subtitle || activeScene.microLabel}
-                        icon={activeScene.data?.liveAsset?.icon || activeScene.data?.icon}
-                        accentColor={activeScene.data?.liveAsset?.accentColor || style.accent_color}
-                        items={sceneItems}
-                        localFrame={localFrame}
-                        fps={fps}
-                        style={style}
-                        compact={!isLandscape}
-                      />
-                    ) : (
-                      <EffectRenderer
-                        effect={activeScene.effect}
-                        {...(activeScene.data || {})}
-                        mediaSrc={validSceneMediaSrc || undefined}
-                        title={resolvedTitle}
-                        items={sceneItems}
-                        textLines={sceneTextLines}
-                        microLabel={activeScene.microLabel || ''}
-                        brandTag={activeScene.data?.brandTag || project.brandTag}
-                        style={style}
-                        localFrame={localFrame}
-                        durationFrames={durFrames}
-                        fps={fps}
-                      />
-                    )}
+                    <AssetErrorBoundary fallbackTitle={resolvedTitle || activeScene.microLabel}>
+                      {CHART_TYPES.includes(activeScene.effect) ? (
+                        <ChartRenderer
+                          type={activeScene.effect}
+                          title={resolvedTitle}
+                          subtitle={activeScene.microLabel}
+                          unit={activeScene.data?.unit || ''}
+                          accentColor={style.accent_color}
+                          data={
+                            activeScene.data?.chartData
+                              ? activeScene.data.chartData.map((v, i) => ({
+                                  label: activeScene.data.chartLabels?.[i] || `Item ${i + 1}`,
+                                  value: v,
+                                  color: style.accent_color,
+                                }))
+                              : undefined
+                          }
+                          highlightIndex={0}
+                          localFrame={localFrame}
+                          fps={fps}
+                          compact={!isLandscape}
+                        />
+                      ) : LIVE_ASSET_TYPES.includes(activeScene.effect) || activeScene.data?.liveAsset ? (
+                        <LiveAssetRenderer
+                          type={LIVE_ASSET_TYPES.includes(activeScene.effect) ? activeScene.effect : activeScene.data?.liveAsset?.type || 'metric_rocket'}
+                          title={activeScene.data?.liveAsset?.title || resolvedTitle}
+                          subtitle={activeScene.data?.liveAsset?.subtitle || activeScene.microLabel}
+                          icon={activeScene.data?.liveAsset?.icon || activeScene.data?.icon}
+                          accentColor={activeScene.data?.liveAsset?.accentColor || style.accent_color}
+                          items={sceneItems}
+                          localFrame={localFrame}
+                          fps={fps}
+                          style={style}
+                          compact={!isLandscape}
+                        />
+                      ) : (
+                        <EffectRenderer
+                          effect={activeScene.effect}
+                          {...(activeScene.data || {})}
+                          mediaSrc={validSceneMediaSrc || undefined}
+                          title={resolvedTitle}
+                          items={sceneItems}
+                          textLines={sceneTextLines}
+                          microLabel={activeScene.microLabel || ''}
+                          brandTag={activeScene.data?.brandTag || project.brandTag}
+                          style={style}
+                          localFrame={localFrame}
+                          durationFrames={durFrames}
+                          fps={fps}
+                        />
+                      )}
+                    </AssetErrorBoundary>
                   </CameraRig>
                 </div>
               );

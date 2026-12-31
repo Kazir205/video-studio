@@ -17,7 +17,23 @@ export const LineAreaChart: React.FC<ChartComponentProps> = ({
   fps = 30,
 }) => {
   const anim = spring({ frame: localFrame, fps, config: { damping: 16, stiffness: 85 } });
-  const pts = (data || []).map((d: { label: string; value: number }, i: number) => {
+  const rawList = Array.isArray(data) && data.length > 0 ? data : [
+    { label: 'W1', value: 35 },
+    { label: 'W2', value: 52 },
+    { label: 'W3', value: 78 },
+    { label: 'W4', value: 92 },
+  ];
+  const normalized = rawList.map((d: any, idx: number) => {
+    if (typeof d === 'object' && d !== null) {
+      return {
+        label: String(d.label || d.name || `P${idx + 1}`),
+        value: Number(d.value ?? d.val ?? 50 * (idx + 1)),
+      };
+    }
+    return { label: `P${idx + 1}`, value: Number(d) || 50 * (idx + 1) };
+  });
+
+  const pts = normalized.map((d, i) => {
     const x = 40 + i * 95;
     const y = 160 - d.value * 1.3 * anim;
     return { x, y, ...d };

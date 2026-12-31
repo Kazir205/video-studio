@@ -15,8 +15,6 @@ export interface CameraRigProps {
 export const CameraRig: React.FC<CameraRigProps> = ({
   cameraPreset = 'ken_burns',
   cameraFocus,
-  triggerWord,
-  audioData,
   localFrame,
   durationFrames,
   fps,
@@ -32,21 +30,21 @@ export const CameraRig: React.FC<CameraRigProps> = ({
   let originY = '50%';
 
   if (cameraPreset === 'zoom_in_deep') {
-    scale = interpolate(smoothProg, [0, 1], [1.0, 2.8]);
+    scale = interpolate(smoothProg, [0, 1], [1.0, 2.5]);
   } else if (cameraPreset === 'zoom_out_reveal') {
-    scale = interpolate(smoothProg, [0, 1], [2.2, 1.0]);
+    scale = interpolate(smoothProg, [0, 1], [1.8, 1.0]);
   } else if (cameraPreset === 'pan_left') {
-    scale = 1.35;
-    translateX = interpolate(smoothProg, [0, 1], [40, -40]);
+    scale = 1.2;
+    translateX = interpolate(smoothProg, [0, 1], [30, -30]);
   } else if (cameraPreset === 'pan_right') {
-    scale = 1.35;
-    translateX = interpolate(smoothProg, [0, 1], [-40, 40]);
+    scale = 1.2;
+    translateX = interpolate(smoothProg, [0, 1], [-30, 30]);
   } else if (cameraPreset === 'ken_burns') {
-    scale = interpolate(progress, [0, 1], [1.0, 1.22]);
-    translateX = interpolate(progress, [0, 1], [0, 25]);
-    translateY = interpolate(progress, [0, 1], [0, -15]);
+    scale = interpolate(progress, [0, 1], [1.0, 1.15]);
+    translateX = interpolate(progress, [0, 1], [0, 15]);
+    translateY = interpolate(progress, [0, 1], [0, -10]);
   } else if (cameraPreset === 'focus_target' && cameraFocus) {
-    scale = cameraFocus.scale || 2.0;
+    scale = cameraFocus.scale || 1.8;
     originX = `${cameraFocus.x ?? 50}%`;
     originY = `${cameraFocus.y ?? 50}%`;
   }
@@ -58,9 +56,14 @@ export const CameraRig: React.FC<CameraRigProps> = ({
         inset: 0,
         overflow: 'hidden',
         willChange: 'transform',
-        transform: `translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 0px) scale(${scale.toFixed(4)})`,
+        transform: `translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 0px) scale(${Math.max(0.5, Math.min(3, scale)).toFixed(4)})`,
         transformOrigin: `${originX} ${originY}`,
-        transition: 'transform 0.05s linear',
+        opacity: 1,
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
       }}
     >
       {children}

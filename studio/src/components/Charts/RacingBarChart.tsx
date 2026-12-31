@@ -18,7 +18,22 @@ export const RacingBarChart: React.FC<ChartComponentProps> = ({
   fps = 30,
 }) => {
   const anim = spring({ frame: localFrame, fps, config: { damping: 16, stiffness: 85 } });
-  const sorted = [...data].sort((a, b) => b.value - a.value);
+  const rawList = Array.isArray(data) && data.length > 0 ? data : [
+    { label: 'Model A', value: 85 },
+    { label: 'Model B', value: 98 },
+  ];
+  const normalized = rawList.map((d: any, idx: number) => {
+    if (typeof d === 'object' && d !== null) {
+      return {
+        label: String(d.label || d.name || `Model ${idx + 1}`),
+        value: Number(d.value ?? d.val ?? 50 * (idx + 1)),
+        color: d.color,
+      };
+    }
+    return { label: `Model ${idx + 1}`, value: Number(d) || 50 * (idx + 1) };
+  });
+
+  const sorted = [...normalized].sort((a, b) => b.value - a.value);
   const maxVal = Math.max(...sorted.map((d) => d.value), 1);
 
   return (

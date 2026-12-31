@@ -209,8 +209,7 @@ async function main() {
       composition,
       serveUrl,
       codec: 'h264',
-      videoBitrate: job.videoBitrate || '8M',
-      imageFormat: job.imageFormat || 'jpeg',
+            imageFormat: job.imageFormat || 'jpeg',
       jpegQuality: Number(job.jpegQuality || 80),
       pixelFormat: 'yuv420p',
       x264Preset: job.x264Preset || 'veryfast',
@@ -224,7 +223,7 @@ async function main() {
       chromiumOptions: {
         gl: job.gl || 'angle',
       },
-      hardwareAcceleration: job.hardwareAcceleration || 'if-possible',
+      hardwareAcceleration: 'disable',
       concurrency: job.concurrency || '50%',
       timeoutInMilliseconds: 60000,
       onProgress: ({ progress, renderedFrames, encodedFrames }) => {

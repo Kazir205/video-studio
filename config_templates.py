@@ -899,6 +899,14 @@ EFFECTS_CATALOG: list[dict[str, str]] = [
     {"id": "game_clip_breakdown", "number": "92", "label": "92 · Game Clip Mechanic & XP Breakdown", "micro": "GAME CLIP · EXPLAINER", "desc": "Animated XP/clutch progress meter paired with step-by-step physics logic & SFX cues"},
     {"id": "sys_cdn_topology", "number": "93", "label": "93 · CDN Global Edge & Origin Topology", "micro": "SYS DESIGN · EDGE MAP", "desc": "Interactive network routing map contrasting direct cross-ocean origin hops vs nearest Edge PoP hits"},
     {"id": "sys_cache_flow", "number": "94", "label": "94 · Edge Caching Hit vs Miss Sequence", "micro": "SYS DESIGN · CACHE FLOW", "desc": "Animated request sequence diagram for Cache Miss origin fetch vs Cache Hit local edge reply & Cache-Control"},
+    {"id": "bar_chart_animated", "number": "95", "label": "95 · Animated Bar Chart", "micro": "CHART · BAR", "desc": "Staggered spring-growing bars with peak highlight"},
+    {"id": "line_area_chart", "number": "96", "label": "96 · Line & Area Chart", "micro": "CHART · LINE AREA", "desc": "Self-drawing SVG path with gradient area reveal"},
+    {"id": "donut_ring_chart", "number": "97", "label": "97 · Donut Ring Chart", "micro": "CHART · DONUT", "desc": "Radial progress multi-segment donut with center KPI"},
+    {"id": "racing_bar_chart", "number": "98", "label": "98 · Racing Bar Chart", "micro": "CHART · BAR RACE", "desc": "Live-reordering horizontal bar race across time steps"},
+    {"id": "comparison_versus", "number": "99", "label": "99 · Comparison Versus Meter", "micro": "CHART · VERSUS", "desc": "Split-screen dual showdown with impact badge"},
+    {"id": "funnel_pyramid", "number": "100", "label": "100 · Funnel & Pyramid Flow", "micro": "CHART · FUNNEL", "desc": "Sequential tier conversion flow with drop-offs"},
+    {"id": "scatter_bubble_plot", "number": "101", "label": "101 · Scatter Bubble Plot", "micro": "CHART · SCATTER", "desc": "Coordinate grid with spring-animated bubbles"},
+    {"id": "kpi_ticker_grid", "number": "102", "label": "102 · KPI Ticker Grid", "micro": "CHART · KPI GRID", "desc": "2x2 metric cards with odometer-style rolling numbers"},
 ]
 
 VALID_EFFECT_IDS = {e["id"] for e in EFFECTS_CATALOG}

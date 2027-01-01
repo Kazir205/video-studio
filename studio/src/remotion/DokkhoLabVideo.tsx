@@ -1630,7 +1630,7 @@ export const DokkhoLabVideo: React.FC<DokkhoLabVideoProps> = ({ project }) => {
                     durationFrames={durFrames}
                     fps={fps}
                   >
-                    <AssetErrorBoundary fallbackTitle={resolvedTitle || activeScene.microLabel}>
+                    <AssetErrorBoundary assetId={activeScene?.id || activeScene?.effect || 'scene_asset'} fallbackTitle={resolvedTitle || activeScene?.microLabel || 'Scene Asset'}>
                       {CHART_TYPES.includes(activeScene.effect) ? (
                         <ChartRenderer
                           type={activeScene.effect}

@@ -17,26 +17,39 @@ export const LineAreaChart: React.FC<ChartComponentProps> = ({
   fps = 30,
 }) => {
   const anim = spring({ frame: localFrame, fps, config: { damping: 16, stiffness: 85 } });
-  const rawList = Array.isArray(data) && data.length > 0 ? data : [
-    { label: 'W1', value: 35 },
-    { label: 'W2', value: 52 },
-    { label: 'W3', value: 78 },
-    { label: 'W4', value: 92 },
-  ];
-  const normalized = rawList.map((d: any, idx: number) => {
-    if (typeof d === 'object' && d !== null) {
-      return {
-        label: String(d.label || d.name || `P${idx + 1}`),
-        value: Number(d.value ?? d.val ?? 50 * (idx + 1)),
-      };
+  const rawDataContainer = data;
+  const rawList = 
+    Array.isArray(rawDataContainer) && rawDataContainer.length > 0
+      ? rawDataContainer
+      : (rawDataContainer as any)?.series ||
+        (rawDataContainer as any)?.items ||
+        (rawDataContainer as any)?.metrics ||
+        (rawDataContainer as any)?.data || [
+          { label: 'W1', value: 35 },
+          { label: 'W2', value: 52 },
+          { label: 'W3', value: 78 },
+          { label: 'W4', value: 92 },
+        ];
+  const listArray = Array.isArray(rawList) ? rawList : [rawList];
+  const normalized = listArray.map((d: any, idx: number) => {
+    let val = 50 * (idx + 1);
+    if (d !== null && typeof d === 'object') {
+      const rawVal = d.value ?? d.val ?? d.metric ?? d.score;
+      const num = Number(rawVal);
+      if (Number.isFinite(num)) val = num;
+    } else if (typeof d === 'number' && Number.isFinite(d)) {
+      val = d;
     }
-    return { label: `P${idx + 1}`, value: Number(d) || 50 * (idx + 1) };
+    const label = String(d?.label || d?.name || d?.title || `P${idx + 1}`);
+    return { label, value: Number.isFinite(val) ? val : 50 * (idx + 1) };
   });
+  const safeNormalized = normalized.length > 0 ? normalized : [{ label: 'P1', value: 50 }];
 
-  const pts = normalized.map((d, i) => {
+  const pts = safeNormalized.map((d, i) => {
     const x = 40 + i * 95;
-    const y = 160 - d.value * 1.3 * anim;
-    return { x, y, ...d };
+    const safeVal = Number.isFinite(d.value) ? d.value : 50;
+    const y = Math.max(10, Math.min(170, 160 - safeVal * 1.3 * anim));
+    return { x: Number.isFinite(x) ? x : 40, y: Number.isFinite(y) ? y : 100, ...d };
   });
 
   const pathD = pts.reduce((acc: string, p: { x: number; y: number }, i: number) => (i === 0 ? `M ${p.x} ${p.y}` : `${acc} L ${p.x} ${p.y}`), '');

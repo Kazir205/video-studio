@@ -166,7 +166,15 @@ export type EffectId =
   | 'game_clip_reaction'
   | 'game_clip_breakdown'
   | 'sys_cdn_topology'
-  | 'sys_cache_flow';
+  | 'sys_cache_flow'
+  | 'bar_chart_animated'
+  | 'line_area_chart'
+  | 'donut_ring_chart'
+  | 'racing_bar_chart'
+  | 'comparison_versus'
+  | 'funnel_pyramid'
+  | 'scatter_bubble_plot'
+  | 'kpi_ticker_grid';
 
 export type LayoutVariantId = 'center' | 'split_left' | 'split_right' | 'top_focus' | 'floating_duo';
 export type AnimationPresetId = 'spring_pop' | 'slide_stagger' | 'card_fan_deal' | 'zoom_tunnel' | 'kinetic_snap' | 'levitate_float';

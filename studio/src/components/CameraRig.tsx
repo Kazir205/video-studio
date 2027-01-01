@@ -49,6 +49,8 @@ export const CameraRig: React.FC<CameraRigProps> = ({
     originY = `${cameraFocus.y ?? 50}%`;
   }
 
+  const clampedScale = Math.max(0.85, Math.min(1.35, scale));
+
   return (
     <div
       style={{
@@ -56,9 +58,9 @@ export const CameraRig: React.FC<CameraRigProps> = ({
         inset: 0,
         overflow: 'hidden',
         willChange: 'transform',
-        transform: `translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 0px) scale(${Math.max(0.5, Math.min(3, scale)).toFixed(4)})`,
+        transform: `translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 0px) scale(${clampedScale.toFixed(4)})`,
         transformOrigin: `${originX} ${originY}`,
-        opacity: 1,
+        opacity: Math.max(0.15, Math.min(1, 1)),
         width: '100%',
         height: '100%',
         display: 'flex',

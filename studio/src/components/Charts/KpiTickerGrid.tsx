@@ -17,20 +17,31 @@ export const KpiTickerGrid: React.FC<ChartComponentProps> = ({
   fps = 30,
 }) => {
   const anim = spring({ frame: localFrame, fps, config: { damping: 14, stiffness: 90 } });
-  const rawList = Array.isArray(data) && data.length > 0 ? data : [
-    { label: 'Metric 1', value: 95 },
-    { label: 'Metric 2', value: 88 },
-  ];
-  const normalized = rawList.map((d: any, idx: number) => {
-    if (typeof d === 'object' && d !== null) {
-      return {
-        label: String(d.label || d.name || `Metric ${idx + 1}`),
-        value: Number(d.value ?? d.val ?? 75 * (idx + 1)),
-        color: d.color,
-      };
+  const rawDataContainer = data;
+  const rawList = 
+    Array.isArray(rawDataContainer) && rawDataContainer.length > 0
+      ? rawDataContainer
+      : (rawDataContainer as any)?.series ||
+        (rawDataContainer as any)?.items ||
+        (rawDataContainer as any)?.metrics ||
+        (rawDataContainer as any)?.data || [
+          { label: 'Metric 1', value: 95 },
+          { label: 'Metric 2', value: 88 },
+        ];
+  const listArray = Array.isArray(rawList) ? rawList : [rawList];
+  const normalized = listArray.map((d: any, idx: number) => {
+    let val = 75 * (idx + 1);
+    if (d !== null && typeof d === 'object') {
+      const rawVal = d.value ?? d.val ?? d.metric ?? d.score;
+      const num = Number(rawVal);
+      if (Number.isFinite(num)) val = num;
+    } else if (typeof d === 'number' && Number.isFinite(d)) {
+      val = d;
     }
-    return { label: `Metric ${idx + 1}`, value: Number(d) || 75 * (idx + 1) };
+    const label = String(d?.label || d?.name || d?.title || `Metric ${idx + 1}`);
+    return { label, value: Number.isFinite(val) ? val : 75 * (idx + 1), color: d?.color };
   });
+  const safeNormalized = normalized.length > 0 ? normalized : [{ label: 'Metric 1', value: 75 }];
 
   return (
     <div style={{ position: 'relative', width: '100%', padding: 32, borderRadius: 24, background: 'rgba(15,23,42,0.92)', border: `1.5px solid ${accentColor}55`, display: 'flex', flexDirection: 'column', gap: 20, color: '#F8FAFC' }}>
